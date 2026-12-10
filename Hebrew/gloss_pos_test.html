@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Hebrew Gloss Test</title>
+
+    <link rel="stylesheet" href="./Style/general.css">
+    <link rel="stylesheet" href="./Style/gloss.css">
+
+    <script>
+        document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+
+<body>
+
+    <div class="wrap">
+
+        <h1>Hebrew Gloss Test</h1>
+
+        <p class="sub">
+            Enter the English glosses for each sense of the Hebrew word.
+        </p>
+
+
+        <div id="testPage">
+
+            <div class="progress" id="progress">
+            </div>
+
+
+            <main class="card">
+
+                <div class="word" id="testWord">
+                </div>
+
+                <div id="audio-icon">🔊</div>
+
+                <div class="line"></div>
+
+                <div id="sections"></div>
+
+
+                <div class="controls">
+
+                    <button id="check">
+                        Check
+                    </button>
+
+                    <button id="markCorrect">
+                        Mark Correct
+                    </button>
+
+                    <button id="hint">
+                        Hint
+                    </button>
+
+                    <button id="clear">
+                        Clear
+                    </button>
+
+                    <button id="next">
+                        Next
+                    </button>
+
+                    <button id="backToSelection">
+                        Exit
+                    </button>
+
+                    <a href="index.html" class="back-button">
+                        Back to Tests
+                    </a>
+
+                </div>
+
+                <div id="result"></div>
+
+                <p class="note" id="note">
+                </p>
+
+            </main>
+
+        </div>
+
+
+        <div id="finished">
+
+            <h2>Test Complete!</h2>
+
+            <p>
+                You have completed all the selected Hebrew words.
+            </p>
+
+            <button id="newTest">
+                New Test
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="./Scripts/hebrew_speech.js"></script>
+    <script src="./Data/gloss_pos.js"></script>
+    <script src="./Scripts/gloss_pos_test.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hebrew Gutturals — Classification Test</title>
+
+  <link rel="stylesheet" href="./Style/general.css">
+    <link rel="stylesheet" href="./Style/drag_drop.css">
+  <link rel="stylesheet" href="./Style/gutturals.css">
+
+    <script>
+        document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+
+<body>
+
+  <div class="wrap">
+
+
+    <!-- =================================================
+         HEADER
+         ================================================= -->
+
+    <header>
+
+      <h1>Hebrew Gutturals</h1>
+
+      <p class="subtitle">
+        Identify the guttural and half-guttural letters.
+      </p>
+
+    </header>
+
+
+    <!-- =================================================
+         STATS
+         ================================================= -->
+
+    <div class="stats">
+
+      <span>
+        Correct:
+        <span id="score">0</span>/5
+      </span>
+
+      <span>
+        Placed:
+        <span id="placed">0</span>/5
+      </span>
+
+    </div>
+
+
+    <!-- =================================================
+         MAIN TEST
+         ================================================= -->
+
+    <main class="board">
+
+
+      <p class="instruction">
+        Drag the four guttural letters into the
+        <strong>Gutturals</strong> bucket and ר into the
+        <strong>Half Guttural</strong> bucket.
+      </p>
+
+
+      <!-- =================================================
+           LETTER BANK
+           ================================================= -->
+
+      <section class="letter-bank-section">
+
+        <h2>Hebrew Letters</h2>
+
+        <div id="letter-bank" class="letter-bank"></div>
+
+      </section>
+
+
+      <!-- =================================================
+           BINS
+           ================================================= -->
+
+      <section class="bins">
+
+
+        <!-- -----------------------------------------------
+             GUTTURALS
+             ----------------------------------------------- -->
+
+        <div class="letter-bin" data-type="guttural">
+
+          <h2>Gutturals</h2>
+
+          <div class="drop-area">
+            Drop gutturals here
+          </div>
+
+        </div>
+
+
+        <!-- -----------------------------------------------
+             HALF GUTTURAL
+             ----------------------------------------------- -->
+
+        <div class="letter-bin" data-type="half-guttural">
+
+          <h2>Half Guttural</h2>
+
+          <div class="drop-area">
+            Drop the half guttural here
+          </div>
+
+        </div>
+
+
+      </section>
+
+
+      <!-- =================================================
+           CONTROLS
+           ================================================= -->
+
+      <div class="controls">
+
+        <button id="check">
+          Check answers
+        </button>
+
+        <button id="reset">
+          New test
+        </button>
+
+        <a href="index.html" class="back-button">
+          Back to Tests
+        </a>
+
+      </div>
+
+
+      <!-- =================================================
+           MESSAGE
+           ================================================= -->
+
+      <div id="message"></div>
+
+
+    </main>
+
+  </div>
+
+
+  <!-- ===================================================
+       DATA
+       =================================================== -->
+
+  <script src="./Data/gutturals.js"></script>
+
+
+  <!-- ===================================================
+       TEST SCRIPT
+       =================================================== -->
+
+  <script src="./Scripts/gutturals.js"></script>
+
+
+</body>
+
+</html>
