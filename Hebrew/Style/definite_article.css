@@ -1,0 +1,71 @@
+.quiz {
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.question {
+  margin: 30px 0;
+}
+
+.hebrew {
+  direction: rtl;
+  font-size: 3rem;
+  margin: 25px 0;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 450px;
+  margin: 25px auto;
+}
+
+.option {
+  direction: rtl;
+  font-size: 2rem;
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option.selected {
+  outline: 3px solid currentColor;
+}
+
+.option.correct {
+  font-weight: bold;
+}
+
+.option.incorrect {
+  text-decoration: line-through;
+}
+
+button {
+  margin: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.feedback {
+  min-height: 35px;
+  margin: 20px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.answer-display {
+  direction: rtl;
+  font-size: 2rem;
+  margin: 15px 0;
+}
+
+
+
+.stats {
+  margin-top: 25px;
+}

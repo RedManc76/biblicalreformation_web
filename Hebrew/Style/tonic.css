@@ -1,0 +1,278 @@
+/* ==================================================
+   Hebrew Tonic Syllable Test
+   ================================================== */
+
+#questions {
+    margin-top: 25px;
+}
+
+
+/* ==================================================
+   Question card
+   ================================================== */
+
+.question-card {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+
+/* ==================================================
+   Question number
+   ================================================== */
+
+.question-number {
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+
+/* ==================================================
+   Hebrew
+   ================================================== */
+
+.hebrew {
+    direction: rtl;
+    margin: 25px 0;
+}
+
+
+/* ==================================================
+   Syllables
+   ================================================== */
+
+.syllables {
+    display: flex;
+    direction: rtl;
+
+    justify-content: center;
+    align-items: flex-end;
+
+    gap: 0;
+}
+
+
+/* ==================================================
+   Individual syllable
+   ================================================== */
+
+.syllable {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 28px;
+}
+
+
+/* ==================================================
+   Marker area
+   ================================================== */
+
+.marker-area {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 60px;
+    height: 40px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-end;
+
+    gap: 10px;
+
+    direction: ltr;
+}
+
+
+/* ==================================================
+   Tonic marker
+   ================================================== */
+
+.tonic-marker {
+    font-family: Arial, sans-serif;
+
+    font-size: 25px;
+
+    line-height: 1;
+}
+
+
+/* ==================================================
+   Test marker
+   ================================================== */
+
+.target-marker {
+    font-family: Arial, sans-serif;
+
+    font-size: 20px;
+
+    line-height: 1;
+}
+
+
+/* ==================================================
+   Hebrew syllable
+   ================================================== */
+
+.syllable-text {
+    font-size: 3rem;
+
+    line-height: 1.25;
+
+    direction: rtl;
+}
+
+
+/* ==================================================
+   Meaning
+   ================================================== */
+
+.meaning {
+    margin-top: 15px;
+
+    font-size: 1.1rem;
+
+    opacity: 0.8;
+}
+
+
+/* ==================================================
+   Answer buttons
+   ================================================== */
+
+
+.multi-choose-buttons-holder button {
+    font-size: 2.3rem;
+}
+
+
+.multi-choose-buttons:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+
+.multi-choose-buttons:disabled {
+    cursor: default;
+
+    opacity: 0.7;
+}
+
+
+/* ==================================================
+   Correct / incorrect
+   ================================================== */
+
+.multi-choose-buttons.correct {
+    border-width: 3px;
+}
+
+
+.multi-choose-buttons.wrong {
+    border-width: 3px;
+}
+
+
+/* ==================================================
+   Feedback
+   ================================================== */
+
+.feedback {
+    min-height: 30px;
+
+    margin-top: 20px;
+
+    font-weight: bold;
+}
+
+
+.correct-feedback {
+    font-weight: bold;
+}
+
+
+.wrong-feedback {
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   Next button
+   ================================================== */
+
+.next-button {
+    display: block;
+
+    margin: 20px auto 0;
+
+    padding: 12px 30px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   Test complete
+   ================================================== */
+
+.test-complete {
+    margin-top: 25px;
+
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   Mobile
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .syllable {
+        min-width: 45px;
+    }
+
+
+    .syllable-text {
+        font-size: 2.3rem;
+    }
+
+
+    .marker-area {
+        width: 45px;
+    }
+
+
+    .tonic-marker {
+        font-size: 21px;
+    }
+
+
+    .target-marker {
+        font-size: 17px;
+    }
+
+
+    .multi-choose-buttons-holder {
+        grid-template-columns: 1fr;
+
+        max-width: 350px;
+    }
+
+}

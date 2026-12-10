@@ -1,0 +1,288 @@
+
+/* =====================================================
+   HEBREW SYLLABLE COUNTING TEST
+   ===================================================== */
+
+/* =====================================================
+   QUESTION NUMBER
+   ===================================================== */
+
+.question-number {
+
+  font-size: 1rem;
+
+  margin-bottom: 25px;
+
+  opacity: 0.7;
+
+}
+
+
+/* =====================================================
+   HEBREW WORD
+   ===================================================== */
+
+.hebrew-word {
+
+  direction: rtl;
+
+  font-size: 5rem;
+
+  line-height: 1.4;
+
+  margin: 20px 0;
+
+  font-family:
+    "Noto Sans Hebrew",
+    "Times New Roman",
+    serif;
+
+}
+
+
+/* =====================================================
+   TRANSLITERATION
+   ===================================================== */
+
+.transliteration {
+
+  font-size: 1.2rem;
+
+  margin-top: 10px;
+
+  opacity: 0.75;
+
+}
+
+
+/* =====================================================
+   MEANING
+   ===================================================== */
+
+.meaning {
+
+  font-size: 1rem;
+
+  margin-top: 5px;
+
+  opacity: 0.7;
+
+}
+
+
+/* =====================================================
+   QUESTION
+   ===================================================== */
+
+.question-text {
+
+  font-size: 1.3rem;
+
+  font-weight: bold;
+
+  margin-top: 30px;
+
+  margin-bottom: 18px;
+
+}
+
+
+/* =====================================================
+   ANSWER BUTTONS
+   ===================================================== */
+
+.syllable-buttons-holder {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+.syllable-buttons-holder button {
+  min-width: 65px;
+  height: 60px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border: 2px solid #aaa;
+  border-radius: 10px;
+  cursor: pointer;
+  background: white;
+}
+
+
+.syllable-buttons-holder button:hover {
+  border-color: #555;
+  transform: translateY(-1px);
+}
+
+
+.syllable-buttons-holder button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+
+/* =====================================================
+   CORRECT / WRONG
+   ===================================================== */
+
+.syllable-buttons-holder button.correct {
+
+  border: 3px solid #3a8f3a;
+
+}
+
+
+.syllable-buttons-holder button.wrong {
+
+  border: 3px solid #c0392b;
+
+}
+
+
+/* =====================================================
+   MESSAGE
+   ===================================================== */
+
+#message {
+
+  min-height: 30px;
+
+  margin-top: 20px;
+
+  text-align: center;
+
+  font-weight: bold;
+
+}
+
+
+/* =====================================================
+   FINAL RESULT
+   ===================================================== */
+
+.final-card h2 {
+
+  margin-bottom: 20px;
+
+}
+
+
+.final-score {
+
+  font-size: 4rem;
+
+  font-weight: bold;
+
+  margin: 15px 0;
+
+}
+
+
+.percentage {
+
+  font-size: 1.5rem;
+
+  margin-bottom: 20px;
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .question-card {
+
+    padding: 20px;
+
+  }
+
+
+  .hebrew-word {
+
+    font-size: 4rem;
+
+  }
+
+
+  .syllable-buttons-holder {
+
+    gap: 8px;
+
+  }
+
+
+  .syllable-buttons-holder button {
+
+    width: 55px;
+
+    height: 55px;
+
+  }
+
+}
+
+/* =====================================================
+   SYLLABLE BREAKDOWN
+   ===================================================== */
+
+.syllable-breakdown {
+
+  direction: rtl;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 0.25em;
+
+}
+
+
+/* Individual syllables */
+
+.syllable {
+
+  display: inline-block;
+
+  padding: 0.15em 0.25em;
+
+}
+
+
+/* Visual separator between syllables */
+
+
+
+
+/* Next word button */
+
+.next-word-button {
+
+  font-size: 1.1rem;
+
+  padding: 0.7rem 2rem;
+
+  cursor: pointer;
+
+}
+
+/* =====================================================
+   QUESTION RESULT
+   ===================================================== */
+
+.question-text.correct {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.question-text.wrong {
+  color: #c62828;
+  font-weight: bold;
+}

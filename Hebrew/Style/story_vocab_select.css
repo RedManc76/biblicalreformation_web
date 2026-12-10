@@ -1,0 +1,226 @@
+
+.sub {
+    text-align: center;
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+
+#selectionPage {
+    display: block;
+}
+
+
+/* =====================================================
+   WORD GRID
+   ===================================================== */
+
+.word-grid {
+    background: white;
+
+    border: 1px solid #d7dce5;
+
+    border-radius: 16px;
+
+    padding: 15px;
+
+    box-shadow: 0 5px 18px #0001;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+
+.word-choice {
+
+    height: 70px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+    direction: rtl;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.15s,
+        transform 0.15s;
+
+    position: relative;
+}
+
+
+.word-choice.selected {
+    opacity: 1;
+}
+
+
+.word-choice.excluded {
+    opacity: 0.6;
+}
+
+
+.word-choice:hover {
+    transform: scale(1.03);
+}
+
+
+/* =====================================================
+   ENGLISH / INTERVAL
+   ===================================================== */
+
+.word-progress {
+
+    display: block;
+
+    direction: ltr;
+
+    font-size: 12px;
+
+    margin-top: 3px;
+
+    opacity: 0.9;
+}
+
+
+/* =====================================================
+   SELECTION INFO
+   ===================================================== */
+
+.selection-info {
+
+    text-align: center;
+
+    margin: 20px 0 5px;
+
+    color: #667085;
+}
+
+
+/* =====================================================
+   START AREA
+   ===================================================== */
+
+.start-area {
+
+    text-align: center;
+
+    margin-top: 20px;
+}
+
+
+.start-area button {
+
+    border: 0;
+
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    font-weight: 700;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    margin: 4px;
+}
+
+
+#startTest {
+
+    background: #315efb;
+
+    color: white;
+}
+
+
+/* =====================================================
+   SRS STATUS COLOURS
+   ===================================================== */
+
+.word-choice.progress-correct {
+
+    background: #198754;
+
+    color: white;
+}
+
+
+.word-choice.progress-red-1,
+.word-choice.progress-red-2,
+.word-choice.progress-red-3,
+.word-choice.progress-red-4,
+.word-choice.progress-red-5 {
+
+    background: #dc3545;
+
+    color: white;
+}
+
+.word-choice {
+    position: relative;
+}
+
+.delete-cross {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #c62828;
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+    padding: 0;
+}
+
+.delete-cross:hover {
+    background: #8e0000;
+}
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .word-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        padding: 15px;
+    }
+
+
+    .word-choice {
+
+        height: 70px;
+
+        font-size: 27px;
+    }
+
+}

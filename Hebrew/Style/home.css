@@ -1,0 +1,62 @@
+
+
+.tests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+}
+
+.test-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:23%;
+  background:white;
+  border:1px solid #d7dce5;
+  border-radius:16px;
+  padding:10px 20px;
+  text-decoration:none;
+  color:#1f2937;
+  box-shadow:0 5px 18px #0001;
+  transition:transform .15s, box-shadow .15s;
+}
+
+.test-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 9px 25px #0002;
+}
+
+.icon{
+  font-size:32px;
+  margin-bottom:5px;
+}
+
+.test-title{
+  font-size:15px;
+  font-weight:700;
+  text-align:center;
+}
+
+.test-description{
+  margin-top:4px;
+  color:#667085;
+  text-align:center;
+  font-size:14px;
+}
+
+
+/* Mobile */
+
+@media(max-width:700px){
+
+  .tests{
+    grid-template-columns:1fr;
+  }
+
+  .test-card{
+    min-height:140px;
+  }
+
+}

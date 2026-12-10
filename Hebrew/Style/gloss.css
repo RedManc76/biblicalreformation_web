@@ -1,0 +1,397 @@
+.sub {
+  text-align: center;
+  color: #667085;
+  margin-bottom: 25px
+}
+
+#selectionPage {
+  display: block
+}
+
+.word-grid {
+  background: white;
+  border: 1px solid #d7dce5;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 5px 18px #0001;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.word-choice {
+  height: 70px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: 500;
+  direction: rtl;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.word-choice.selected {
+  opacity: 1;
+}
+
+/*
+ * Unselected words are faded.
+ */
+.word-choice.excluded {
+  opacity: 0.6;
+}
+
+.word-choice:hover {
+  transform: scale(1.03)
+}
+
+.selection-info {
+  text-align: center;
+  margin: 20px 0 5px;
+  color: #667085
+}
+
+.start-area {
+  text-align: center;
+  margin-top: 20px
+}
+
+#startTest {
+  border: 0;
+  border-radius: 9px;
+  padding: 14px 30px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  background: #315efb;
+  color: white
+}
+
+/* =====================================================
+   WORD SELECTION / SRS COLOURS
+   ===================================================== */
+
+/*
+ * All word buttons.
+ */
+
+.word-choice {
+  height: 70px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: 500;
+  direction: rtl;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+
+/*
+ * SELECTED / UNSELECTED
+ *
+ * Selection only changes opacity.
+ * It does NOT change the colour.
+ */
+
+.word-choice.selected {
+  opacity: 1;
+}
+
+.word-choice.excluded {
+  opacity: 0.6;
+}
+
+
+/*
+ * HOVER
+ */
+
+.word-choice:hover {
+  transform: scale(1.03);
+}
+
+
+/* =====================================================
+   SRS STATUS COLOURS
+   ===================================================== */
+
+/*
+ * NOT DUE
+ *
+ * The word has been successfully reviewed
+ * and its next review time has not arrived.
+ */
+
+.word-choice.progress-correct {
+  background: #198754;
+  color: white;
+}
+
+
+/*
+ * DUE
+ *
+ * The word needs to be reviewed now.
+ */
+
+.word-choice.progress-red-1 {
+  background: #dc3545;
+  color: white;
+}
+
+.word-choice.progress-red-2 {
+  background: #dc3545;
+  color: white;
+}
+
+.word-choice.progress-red-3 {
+  background: #dc3545;
+  color: white;
+}
+
+.word-choice.progress-red-4 {
+  background: #dc3545;
+  color: white;
+}
+
+.word-choice.progress-red-5 {
+  background: #dc3545;
+  color: white;
+}
+
+/* =========================
+   TEST PAGE
+   ========================= */
+
+#testPage {
+  display: block
+}
+
+.progress {
+  text-align: center;
+  color: #667085;
+  margin-bottom: 15px;
+  font-size: 14px
+}
+
+.card {
+  background: white;
+  border: 1px solid #d7dce5;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 18px #0001;
+  margin-bottom: 25px
+}
+
+.word {
+  text-align: center;
+  direction: rtl;
+  font-size: 60px;
+  margin: 0 0 20px
+}
+
+.line {
+  height: 1px;
+  background: #e4e7ec;
+  margin: 20px 0 25px
+}
+
+.section {
+  max-width: 620px;
+  margin: 0 auto 24px
+}
+
+.title {
+  font-weight: 700;
+  margin-bottom: 10px
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px
+}
+
+.boxes.two {
+  grid-template-columns: repeat(2, 1fr)
+}
+
+input {
+  width: 100%;
+  height: 52px;
+  box-sizing: border-box;
+  border: 2px solid #cfd6e2;
+  border-radius: 9px;
+  padding: 8px;
+  font-size: 16px;
+  text-align: center;
+  outline: none
+}
+
+input:focus {
+  border-color: #315efb
+}
+
+input.correct {
+  border-color: #198754;
+  background: #ecfdf3
+}
+
+input.wrong {
+  border-color: #dc3545;
+  background: #fff1f2
+}
+
+input.hint {
+  border-color: #f59e0b;
+  background: #fffbeb
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+}
+
+.answer-display {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  text-align: center;
+  pointer-events: none;
+
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.answer-display.visible {
+  opacity: 1;
+}
+
+.input-wrapper input.cycling {
+  color: transparent;
+}
+
+.controls {
+  text-align: center;
+  margin-top: 25px
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 4px
+}
+
+#check {
+  background: #7a9405;
+  color: white
+}
+
+#hint {
+  background: #f59e0b;
+  color: white
+}
+
+#next {
+  background: #315efb;
+  color: white;
+  display: none
+}
+
+#markCorrect {
+  background: #249b00;
+  display: none
+}
+
+#backToSelection {
+  background: #fb3131;
+  color: white;
+}
+
+#result {
+  text-align: center;
+  min-height: 28px;
+  margin-top: 15px;
+  font-weight: 700
+}
+
+.note {
+  text-align: center;
+  color: #667085;
+  font-size: 14px
+}
+
+.fade-answer {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+/* =========================
+   FINISHED PAGE
+   ========================= */
+
+#finished {
+  display: none;
+  background: white;
+  border: 1px solid #d7dce5;
+  border-radius: 16px;
+  padding: 40px 25px;
+  text-align: center;
+  box-shadow: 0 5px 18px #0001
+}
+
+#finished h2 {
+  color: #198754
+}
+
+#newTest {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 25px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: #315efb;
+  color: white
+}
+
+@media(max-width:600px) {
+
+  .word-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 15px
+  }
+
+  .word-choice {
+    height: 65px;
+    font-size: 27px
+  }
+
+  .card {
+    padding: 20px 14px
+  }
+
+  .boxes {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .boxes.two {
+    grid-template-columns: 1fr
+  }
+
+  .word {
+    font-size: 48px
+  }
+
+}

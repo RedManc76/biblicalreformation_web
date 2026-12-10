@@ -1,0 +1,195 @@
+/* =====================================================
+   SHORT / LONG VOWEL TEST
+   ===================================================== */
+
+.bins {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 24px;
+
+  margin-bottom: 35px;
+
+}
+
+
+.vowel-bin {
+
+  border: 3px solid #ccc;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  min-height: 220px;
+
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+
+}
+
+
+.vowel-bin h2 {
+
+  margin-top: 0;
+
+  text-align: center;
+
+}
+
+
+.vowel-bin .drop-area {
+
+  min-height: 140px;
+
+  border: 2px dashed #aaa;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  justify-content: center;
+
+  align-content: center;
+
+  gap: 12px;
+
+  padding: 15px;
+
+  font-size: 1rem;
+
+}
+
+
+.vowel-bin.dragover {
+
+  border-color: #555;
+
+}
+
+
+.vowel-bin.correct {
+
+  border-color: #3a8f3a;
+
+}
+
+
+.vowel-bin.wrong {
+
+  border-color: #c0392b;
+
+}
+
+
+/* =====================================================
+   DRAG BANK
+   ===================================================== */
+
+.vowel-bank {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 100px;
+
+  margin: 25px 0;
+
+}
+
+
+.vowel-tile {
+
+  width: 70px;
+
+  height: 60px;
+
+  border: 2px solid #ccc;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 2.2rem;
+
+  background: white;
+
+  cursor: grab;
+
+  user-select: none;
+
+  direction: rtl;
+
+}
+
+
+.vowel-tile:active {
+
+  cursor: grabbing;
+
+}
+
+
+.vowel-tile.dragging {
+
+  opacity: 0.5;
+
+}
+
+
+.vowel-tile.placed {
+
+  width: 70px;
+
+  height: 60px;
+
+  font-size: 2rem;
+
+}
+
+
+/* =====================================================
+   MESSAGE
+   ===================================================== */
+
+#message {
+
+  text-align: center;
+
+  margin-top: 20px;
+
+  font-weight: bold;
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .bins {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}

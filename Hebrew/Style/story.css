@@ -1,0 +1,306 @@
+.story {
+    width: 100%;
+    direction: rtl;
+    text-align: center;
+}
+
+/* =====================================================
+   HEBREW AUDIO BUTTON
+   ===================================================== */
+
+.story-slot {
+    position: relative;
+}
+
+.story-speaker {
+    position: absolute;
+
+    top: -8px;
+    left: -4px;
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f1fff3;
+    color: rgb(255, 254, 254);
+
+    font-size: 16px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    z-index: 10;
+
+    box-shadow: 0 2px 5px #00000025;
+}
+
+.story-speaker:hover {
+    background: #9fa8b6;
+    transform: scale(1.08);
+}
+
+/* =====================================================
+   STORY TITLE + WHOLE STORY AUDIO
+   ===================================================== */
+
+.story-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    direction: ltr;
+}
+
+.story-title-row h1 {
+    margin: 0;
+}
+
+.story-title-speaker {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #b9c1cf;
+    color: white;
+
+    font-size: 17px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    box-shadow: 0 2px 5px #00000025;
+}
+
+.story-title-speaker:hover {
+    background: #9fa8b6;
+    transform: scale(1.08);
+}
+
+/* =========================================
+   FLASHCARD
+   ========================================= */
+
+.story-slot {
+    position: relative;
+
+    display: inline-flex;
+    flex-direction: column;
+
+    vertical-align: top;
+
+    width: 130px;
+    min-height: 90px;
+
+    margin: 5px;
+
+    border: 2px solid #b9c1cf;
+    border-radius: 12px;
+
+    background: #fafbfc;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        transform 0.15s;
+
+    cursor: pointer;
+
+    overflow: visible;
+}
+
+
+.story-slot:hover {
+    border-color: var(--accent);
+    transform: scale(1.02);
+}
+
+
+/* =========================================
+   HEBREW
+   ========================================= */
+
+.story-hebrew {
+    direction: rtl;
+
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    padding: 8px;
+
+    border-bottom: 1px solid #e1e5eb;
+}
+
+
+/* =========================================
+   ENGLISH ANSWER
+   ========================================= */
+
+.flashcard-answer {
+    color: var(--ink);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    direction: ltr;
+
+    padding: 8px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   REVEALED
+   ========================================= */
+
+.story-slot.revealed {
+    border-color: #2e7d32;
+    background: #ecfdf3;
+}
+
+
+/* =========================================
+   MARKED FOR VOCABULARY REVIEW
+   ========================================= */
+
+.story-slot.review {
+    border-color: #c62828;
+    background: #fff1f2;
+}
+
+
+/* =========================================
+   RED CROSS
+   ========================================= */
+
+.review-cross {
+    position: absolute;
+
+    top: -8px;
+    right: -4px;
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #c62828;
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    padding: 0;
+
+    box-shadow: 0 2px 5px #00000025;
+}
+
+
+.review-cross:hover {
+    background: #a51f1f;
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   CONTROLS
+   ========================================= */
+
+.story-controls {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+    direction: ltr;
+}
+
+
+.story-controls button {
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+
+#review-count {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+
+    margin-left: 5px;
+
+    border-radius: 50%;
+
+    background: #c62828;
+    color: white;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .story-slot {
+        width: 120px;
+        min-height: 90px;
+    }
+
+    .story-hebrew {
+        font-size: 24px;
+    }
+
+}

@@ -1,0 +1,217 @@
+/* =====================================================
+   HEBREW GUTTURAL LETTER TEST
+   ===================================================== */
+
+
+/* =====================================================
+   BUCKETS
+   ===================================================== */
+
+.bins {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 24px;
+
+  margin-bottom: 35px;
+
+}
+
+
+.letter-bin {
+
+  border: 3px solid #ccc;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  min-height: 220px;
+
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+
+}
+
+
+.letter-bin h2 {
+
+  margin-top: 0;
+
+  text-align: center;
+
+}
+
+
+.letter-bin .drop-area {
+
+  min-height: 140px;
+
+  border: 2px dashed #aaa;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  justify-content: center;
+
+  align-content: center;
+
+  gap: 12px;
+
+  padding: 15px;
+
+  font-size: 1rem;
+
+}
+
+
+.letter-bin.dragover {
+
+  border-color: #555;
+
+}
+
+
+.letter-bin.correct {
+
+  border-color: #3a8f3a;
+
+}
+
+
+.letter-bin.wrong {
+
+  border-color: #c0392b;
+
+}
+
+
+/* =====================================================
+   LETTER BANK
+   ===================================================== */
+
+.letter-bank {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 100px;
+
+  margin: 25px 0;
+
+}
+
+
+/* =====================================================
+   LETTER TILES
+   ===================================================== */
+
+.letter-tile {
+
+  width: 70px;
+
+  height: 65px;
+
+  border: 2px solid #ccc;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 2.4rem;
+
+  background: white;
+
+  cursor: grab;
+
+  user-select: none;
+
+  direction: rtl;
+
+}
+
+
+.letter-tile:active {
+
+  cursor: grabbing;
+
+}
+
+
+.letter-tile.dragging {
+
+  opacity: 0.5;
+
+}
+
+
+.letter-tile.placed {
+
+  width: 60px;
+
+  height: 55px;
+
+  font-size: 2rem;
+
+}
+
+
+/* =====================================================
+   LETTER BANK SECTION
+   ===================================================== */
+
+.letter-bank-section h2 {
+
+  text-align: center;
+
+  margin-bottom: 10px;
+
+}
+
+
+/* =====================================================
+   MESSAGE
+   ===================================================== */
+
+#message {
+
+  text-align: center;
+
+  margin-top: 20px;
+
+  font-weight: bold;
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .bins {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}

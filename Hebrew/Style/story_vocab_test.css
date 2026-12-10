@@ -1,0 +1,432 @@
+/* =====================================================
+TEST PAGE
+===================================================== */
+
+#testPage {
+    display: block;
+}
+
+.sub {
+    text-align: center;
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+.progress {
+    text-align: center;
+    color: #667085;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+#round {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* =====================================================
+FLASHCARD AREA
+===================================================== */
+
+.card-area {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+/* =====================================================
+FLASHCARD
+===================================================== */
+
+.flashcard {
+
+
+    width: min(650px, 100%);
+
+    height: 330px;
+
+    perspective: 1000px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+
+}
+
+.flashcard-inner {
+
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transition:
+        transform 0.6s;
+
+    transform-style: preserve-3d;
+
+
+}
+
+.flashcard.flipped .flashcard-inner {
+
+
+    transform: rotateY(180deg);
+
+
+}
+
+/* =====================================================
+FRONT AND BACK
+===================================================== */
+
+.flashcard-front,
+.flashcard-back {
+
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    background: white;
+
+    border:
+        1px solid #d7dce5;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 18px #0001;
+
+    backface-visibility: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+
+}
+
+.flashcard-back {
+
+
+    transform: rotateY(180deg);
+
+
+}
+
+/* =====================================================
+CARD LABEL
+===================================================== */
+
+.card-label {
+
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #667085;
+
+    margin:
+        0 0 20px;
+
+
+}
+
+/* =====================================================
+HEBREW WORD
+===================================================== */
+
+.word {
+
+
+    text-align: center;
+
+    direction: rtl;
+
+    font-size: 60px;
+
+    line-height: 1.5;
+
+    margin: 0;
+
+
+}
+
+/* =====================================================
+ANSWER
+===================================================== */
+
+.answer-word {
+
+
+    text-align: center;
+
+    font-size: 32px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    max-width: 90%;
+
+
+}
+
+/* =====================================================
+TAP MESSAGE
+===================================================== */
+
+.tap-message {
+
+
+    color: #667085;
+
+    font-size: 14px;
+
+    margin:
+        25px 0 0;
+
+
+}
+
+/* =====================================================
+CORRECT RUN
+===================================================== */
+
+#correct-run {
+
+
+    text-align: center;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    margin:
+        20px 0;
+
+
+}
+
+/* =====================================================
+RESULT
+===================================================== */
+
+#result {
+
+
+    text-align: center;
+
+    min-height: 28px;
+
+    margin:
+        10px 0;
+
+    font-weight: 700;
+
+
+}
+
+#result.correct {
+    color: #198754;
+}
+
+#result.wrong {
+    color: #dc3545;
+}
+
+/* =====================================================
+CONTROLS
+===================================================== */
+
+.controls {
+
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+
+
+}
+
+.controls button {
+
+
+    border: 0;
+
+    border-radius: 9px;
+
+    padding:
+        12px 24px;
+
+    font-weight: 700;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+
+}
+
+/* =====================================================
+CORRECT
+===================================================== */
+
+#correctButton {
+
+
+    background: #249b00;
+
+    color: white;
+
+
+}
+
+/* =====================================================
+INCORRECT
+===================================================== */
+
+#incorrectButton {
+
+
+    background: #dc3545;
+
+    color: white;
+
+
+}
+
+/* =====================================================
+BACK
+===================================================== */
+
+#backToSelection {
+
+
+    background: #315efb;
+
+    color: white;
+
+
+}
+
+/* =====================================================
+FINISHED
+===================================================== */
+
+#finished {
+
+
+    display: none;
+
+    background: white;
+
+    border:
+        1px solid #d7dce5;
+
+    border-radius: 16px;
+
+    padding:
+        40px 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 18px #0001;
+
+
+}
+
+#finished h2 {
+
+
+    color: #198754;
+
+
+}
+
+#newTest {
+
+
+    border: 0;
+
+    border-radius: 9px;
+
+    padding:
+        13px 25px;
+
+    font-weight: 700;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    background: #315efb;
+
+    color: white;
+
+
+}
+
+.flashcard.resetting {
+visibility: hidden;
+}
+
+.flashcard.resetting .flashcard-inner {
+transition: none;
+}
+
+/* =====================================================
+MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+
+    .flashcard {
+
+        height: 300px;
+    }
+
+
+    .flashcard-front,
+    .flashcard-back {
+
+        padding: 20px;
+    }
+
+
+    .word {
+
+        font-size: 48px;
+    }
+
+
+    .answer-word {
+
+        font-size: 26px;
+    }
+
+
+
+}

@@ -1,0 +1,274 @@
+/* =====================================================
+   PERSON SECTIONS
+   ===================================================== */
+
+.person-section {
+    margin-bottom: 8px;
+}
+
+.person-heading {
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 18px 0 1px;
+}
+
+.person-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+.person-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* =====================================================
+   DROP SLOTS
+   ===================================================== */
+
+.slot {
+    min-height: 50px;
+    border: 2px dashed #b9c1cf;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    align-items: center;
+    padding: 4px 12px;
+    background: #fafbfc;
+    transition: .15s;
+}
+
+.slot.dragover {
+    border-color: var(--accent);
+    background: #eef3ff;
+    transform: scale(1.01);
+}
+
+.slot.correct {
+    border-color: var(--correct);
+    background: #ecfdf3;
+}
+
+.slot.wrong {
+    border-color: var(--wrong);
+    background: #fff1f2;
+}
+
+.label {
+    font-weight: 700;
+}
+
+.english {
+    color: var(--muted);
+    font-size: 14px;
+    min-width: 150px;
+}
+
+/* =====================================================
+   DRAG BANK
+   ===================================================== */
+
+.pronouns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pronoun {
+    user-select: none;
+    cursor: grab;
+    background: #fff;
+    border: 1px solid #c8cfda;
+    border-radius: 10px;
+    padding: 8px 8px;
+    font-size: 25px;
+    line-height: 1.1;
+    box-shadow: 0 2px 5px #00000012;
+    touch-action: none;
+}
+
+.pronoun:active {
+    cursor: grabbing;
+}
+
+.pronoun.dragging {
+    opacity: .45;
+}
+
+.pronoun.placed {
+    cursor: grab;
+}
+
+.pointing-section {
+    margin-bottom: 8px;
+}
+
+.pointing-heading {
+    text-align: center;
+    font-size: 18px;
+    margin: 8px 0 12px;
+}
+
+.pointing-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.pointing-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* =====================================================
+   CONTROLS
+   ===================================================== */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+#message {
+    text-align: center;
+    min-height: 28px;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   FLASHCARD MODE
+   ===================================================== */
+
+.flashcard-slot {
+    cursor: pointer;
+}
+
+.flashcard-slot .drop-area {
+    cursor: pointer;
+    user-select: none;
+}
+
+
+/* Front of flashcard */
+
+.flashcard-front {
+    font-size: 14px;
+    color: #a0a7b2;
+}
+
+
+/* Revealed Hebrew answer */
+
+.flashcard-answer {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ink);
+    direction: rtl;
+}
+
+
+/* Small visual indication that card has been revealed */
+
+.flashcard-flipped {
+    border-color: var(--accent);
+    background: #eef3ff;
+}
+
+.drop-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 50px;
+}
+
+.drop-text {
+    text-align: center;
+}
+
+.speaker-button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.title-with-speaker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.title-with-speaker h1 {
+    margin: 0;
+}
+
+#paradigm-speaker {
+    position: static;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+#paradigm-speaker:hover {
+    transform: scale(1.15);
+}
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .person-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .slot {
+        grid-template-columns: 75px 1fr;
+    }
+}
