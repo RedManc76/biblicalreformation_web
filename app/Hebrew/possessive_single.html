@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hebrew Possessive Suffixes — Drag & Drop</title>
+
+    <link rel="stylesheet" href="./Style/general.css">
+
+    <link rel="stylesheet" href="./Style/drag_drop.css">
+
+    <script>
+        document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+
+<body>
+
+    <div class="wrap">
+
+
+        <header>
+
+            <h1>Hebrew Possessive Suffixes</h1>
+
+            <p class="subtitle">
+                Drag each form into the correct person, gender and number.
+            </p>
+
+        </header>
+
+
+        <div class="stats">
+
+            <span>
+                Correct:
+                <span id="score">0</span>/9
+            </span>
+
+            <span>
+                Placed:
+                <span id="placed">0</span>/9
+            </span>
+
+        </div>
+
+
+        <main class="board">
+
+            <p class="instruction">
+                Drag the possessive forms below into the correct spaces.
+            </p>
+
+
+            <section class="slots" id="slots">
+
+
+                <!-- ==========================================
+         3RD PERSON
+         ========================================== -->
+
+                <div class="person-section">
+
+                    <h2 class="person-heading">
+                        3rd person
+                    </h2>
+
+
+                    <div class="person-columns">
+
+
+                        <!-- PLURAL -->
+
+                        <div class="person-column plural-column">
+
+                            <div class="slot" data-type="3mp">
+
+                                <div>
+
+                                    <div class="label">
+                                        3mp
+                                    </div>
+
+                                    <div class="english">
+                                        their horse (m.)
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+
+                            <div class="slot" data-type="3fp">
+
+                                <div>
+
+                                    <div class="label">
+                                        3fp
+                                    </div>
+
+                                    <div class="english">
+                                        their horse (f.)
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SINGULAR -->
+
+                        <div class="person-column singular-column">
+
+                            <div class="slot" data-type="3ms">
+
+                                <div>
+
+                                    <div class="label">
+                                        3ms
+                                    </div>
+
+                                    <div class="english">
+                                        his horse
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+
+                            <div class="slot" data-type="3fs">
+
+                                <div>
+
+                                    <div class="label">
+                                        3fs
+                                    </div>
+
+                                    <div class="english">
+                                        her horse
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+         2ND PERSON
+         ========================================== -->
+
+                <div class="person-section">
+
+                    <h2 class="person-heading">
+                        2nd person
+                    </h2>
+
+
+                    <div class="person-columns">
+
+
+                        <!-- PLURAL -->
+
+                        <div class="person-column plural-column">
+
+                            <div class="slot" data-type="2mp">
+
+                                <div>
+
+                                    <div class="label">
+                                        2mp
+                                    </div>
+
+                                    <div class="english">
+                                        your horse (m.pl.)
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+
+                            <div class="slot" data-type="2fp">
+
+                                <div>
+
+                                    <div class="label">
+                                        2fp
+                                    </div>
+
+                                    <div class="english">
+                                        your horse (f.pl.)
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SINGULAR -->
+
+                        <div class="person-column singular-column">
+
+                            <div class="slot" data-type="2ms">
+
+                                <div>
+
+                                    <div class="label">
+                                        2ms
+                                    </div>
+
+                                    <div class="english">
+                                        your horse (m.sg.)
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+
+                            <div class="slot" data-type="2fs">
+
+                                <div>
+
+                                    <div class="label">
+                                        2fs
+                                    </div>
+
+                                    <div class="english">
+                                        your horse (f.sg.)
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+         1ST PERSON
+         ========================================== -->
+
+                <div class="person-section">
+
+                    <h2 class="person-heading">
+                        1st person
+                    </h2>
+
+
+                    <div class="person-columns">
+
+
+                        <!-- PLURAL -->
+
+                        <div class="person-column plural-column">
+                        </div>
+
+
+                        <!-- SINGULAR -->
+
+                        <div class="person-column singular-column">
+
+                            <div class="slot" data-type="1cs">
+
+                                <div>
+
+                                    <div class="label">
+                                        1cs
+                                    </div>
+
+                                    <div class="english">
+                                        my horse
+                                    </div>
+
+                                </div>
+
+                                <div class="drop-area">
+                                    Drop here
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- DRAG BANK -->
+
+            <section>
+
+                <div class="pronouns" id="pronouns"></div>
+
+            </section>
+
+
+            <div class="controls">
+
+                <button id="check">
+                    Check answers
+                </button>
+
+                <button id="reset">
+                    New test
+                </button>
+
+                <button id="flashcard">
+                    Flashcard
+                </button>
+
+                            <a href="index.html" class="back-button">
+                Back to Tests
+            </a>
+
+            </div>
+
+
+            <div id="message"></div>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="./Data/possessive_single.js"></script>
+    <script src="./Scripts/drag_drop.js"></script>
+    <script src="./Scripts/flashcard.js"></script>
+
+</body>
+
+</html>

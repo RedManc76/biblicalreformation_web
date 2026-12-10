@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hebrew Tonic Syllables</title>
+
+  <link rel="stylesheet" href="./Style/general.css">
+  <link rel="stylesheet" href="./Style/tonic.css">
+
+    <script>
+        document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+
+      <h1>Hebrew Tonic Syllables</h1>
+
+      <p class="subtitle">
+        Identify the position of the tonic syllable.
+      </p>
+
+    </header>
+
+
+    <div class="stats">
+
+      <span>
+        Correct:
+        <span id="score">0</span>/30
+      </span>
+
+      <span>
+        Answered:
+        <span id="answered">0</span>/30
+      </span>
+
+    </div>
+
+
+    <main class="board">
+
+      <p class="instruction">
+        Identify the position of the stressed syllable.
+      </p>
+
+
+      <section id="questions"></section>
+
+
+      <div class="controls">
+
+        <button id="reset">
+          New test
+        </button>
+
+        <a href="index.html" class="back-button">
+          Back to Tests
+        </a>
+
+      </div>
+
+
+      <div id="message"></div>
+
+
+    </main>
+
+  </div>
+
+
+  <script src="./Data/tonic.js"></script>
+  <script src="./Scripts/tonic.js"></script>
+
+</body>
+
+</html>

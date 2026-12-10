@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hebrew Syllables — Counting Test</title>
+
+  <link rel="stylesheet" href="./Style/general.css">
+  <link rel="stylesheet" href="./Style/syllables.css">
+
+    <script>
+        document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+
+      <h1>Hebrew Syllables</h1>
+
+      <p class="subtitle">
+        Count the syllables in each Hebrew word.
+      </p>
+
+    </header>
+
+
+    <div class="stats">
+
+      <span>
+        Correct:
+        <span id="score">0</span>/50
+      </span>
+
+      <span>
+        Answered:
+        <span id="answered">0</span>/50
+      </span>
+
+    </div>
+
+
+    <main class="board">
+
+      <p class="instruction">
+        How many syllables does each Hebrew word contain?
+      </p>
+
+
+      <section id="questions"></section>
+
+
+      <div class="controls">
+
+        <button id="reset">
+          New test
+        </button>
+
+        <a href="index.html" class="back-button">
+          Back to Tests
+        </a>
+
+      </div>
+
+
+      <div id="message"></div>
+
+
+    </main>
+
+  </div>
+
+
+
+  <script src="./Data/syllables.js"></script>
+  <script src="./Scripts/syllables.js"></script>
+
+</body>
+
+</html>
