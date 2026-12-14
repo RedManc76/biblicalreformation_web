@@ -1,0 +1,41 @@
+.hebrew {
+  direction: rtl;
+  font-size: 1.7rem;
+  margin: 25px 0;
+}
+
+button {
+  margin: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#answerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 450px;
+  margin: 25px auto;
+}
+
+#answer {
+  font-size: 1.5rem;
+  padding: 10px;
+}
+
+#message {
+  font-size: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* Centres flex items horizontally */
+  text-align: center;       /* Centres multi-line text inside items */
+  gap: 12px;
+  max-width: 750px;
+  margin: 25px auto;        /* Centres the container itself */
+}
+
+
+
+
+
