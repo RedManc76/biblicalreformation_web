@@ -1,4 +1,3 @@
-
 import { auth } from "./firebase.js";
 
 import {
@@ -8,14 +7,12 @@ import {
 
 onAuthStateChanged(auth, user => {
 
-    if (!user) {
+    /*
+     * Make the page visible regardless
+     * of authentication status.
+     */
 
-        window.location.replace("auth.html");
-
-    } else {
-
-        document.documentElement.style.visibility = "visible";
-
-    }
+    document.documentElement.style.visibility =
+        "visible";
 
 });

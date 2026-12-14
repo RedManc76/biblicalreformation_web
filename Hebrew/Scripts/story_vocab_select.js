@@ -1,7 +1,15 @@
+import {
+  initialiseStoryVocabProgress,
+  getStoryVocabProgress,
+  saveStoryVocabProgress,
+  getStoryVocabReviewWords,
+  clearStoryVocabProgress,
+  deleteStoryVocabWord,
+} from "./story_vocab_progress.js";
+
 /* =====================================================
    STORY VOCABULARY — SPACED REPETITION SELECTION
    ===================================================== */
-
 
 /* =====================================================
    ALL STORY DATA
@@ -12,8 +20,6 @@
  *
  * We combine them here only for the vocabulary test.
  */
-
-
 
 /* =====================================================
    SRS
@@ -30,28 +36,9 @@
  * 8th+ = 14 days
  */
 
-const REVIEW_INTERVALS_HOURS = [
-    20,
-    40,
-    80,
-    120,
-    160,
-    200,
-    250,
-    300
-];
+const REVIEW_INTERVALS_HOURS = [20, 40, 80, 120, 160, 200, 250, 300];
 
-
-const REVIEW_STORAGE_KEY =
-    "storyVocabReview";
-
-
-const PROGRESS_STORAGE_KEY =
-    "storyVocabProgress";
-
-
-const SELECTED_STORAGE_KEY =
-    "storyVocabSelectedWords";
+const SELECTED_STORAGE_KEY = "storyVocabSelectedWords";
 
 const allStoryWords = story_Data.flat();
 
@@ -65,180 +52,68 @@ let maxWords = 5;
 
 let deleteMode = false;
 
-
 /* =====================================================
    SELECTION MODE
    ===================================================== */
 
-const SELECTION_MODES = [
-    "Learnt",
-    "Least Learnt",
-    "Hardest",
-    "Most Attempts"
-];
-
+const SELECTION_MODES = ["Learnt", "Least Learnt", "Hardest", "Most Attempts"];
 
 let selectionModeIndex = 0;
-
 
 /* =====================================================
    REVIEW WORD LIST
    ===================================================== */
 
 function getReviewWords() {
-
-    try {
-
-        const saved =
-            localStorage.getItem(
-                REVIEW_STORAGE_KEY
-            );
-
-
-        if (!saved) {
-            return [];
-        }
-
-
-        const parsed =
-            JSON.parse(saved);
-
-
-        return Array.isArray(parsed)
-            ? parsed
-            : [];
-
-    } catch (error) {
-
-        console.error(
-            "Could not read story vocabulary:",
-            error
-        );
-
-        return [];
-
-    }
-
+  return getStoryVocabReviewWords();
 }
-
-
-function saveReviewWords(ids) {
-
-    localStorage.setItem(
-        REVIEW_STORAGE_KEY,
-        JSON.stringify(ids)
-    );
-
-}
-
 
 /* =====================================================
    PROGRESS
    ===================================================== */
 
 function getProgress() {
-
-    const saved =
-        localStorage.getItem(
-            PROGRESS_STORAGE_KEY
-        );
-
-
-    if (!saved) {
-        return {};
-    }
-
-
-    try {
-
-        return JSON.parse(saved);
-
-    } catch (error) {
-
-        console.error(
-            "Could not read story vocabulary progress:",
-            error
-        );
-
-        return {};
-
-    }
-
+  return getStoryVocabProgress();
 }
-
 
 function saveProgress(progress) {
-
-    localStorage.setItem(
-        PROGRESS_STORAGE_KEY,
-        JSON.stringify(progress)
-    );
-
+  return saveStoryVocabProgress(progress);
 }
-
 
 /* =====================================================
    SUCCESSFUL REVIEWS
    ===================================================== */
 
 function getSuccessfulReviews(stats) {
-
-    if (!stats) {
-        return 0;
-    }
-
-
-    if (
-        typeof stats.successfulReviews ===
-        "number"
-    ) {
-
-        return stats.successfulReviews;
-
-    }
-
-
-    if (
-        typeof stats.streak ===
-        "number"
-    ) {
-
-        return stats.streak;
-
-    }
-
-
+  if (!stats) {
     return 0;
+  }
 
+  if (typeof stats.successfulReviews === "number") {
+    return stats.successfulReviews;
+  }
+
+  if (typeof stats.streak === "number") {
+    return stats.streak;
+  }
+
+  return 0;
 }
-
 
 /* =====================================================
    CURRENT SRS INTERVAL
    ===================================================== */
 
 function getCurrentIntervalHours(stats) {
+  const successfulReviews = getSuccessfulReviews(stats);
 
-    const successfulReviews =
-        getSuccessfulReviews(stats);
+  if (successfulReviews <= 0) {
+    return REVIEW_INTERVALS_HOURS[0];
+  }
 
+  const index = Math.min(successfulReviews - 1, REVIEW_INTERVALS_HOURS.length - 1);
 
-    if (successfulReviews <= 0) {
-
-        return REVIEW_INTERVALS_HOURS[0];
-
-    }
-
-
-    const index =
-        Math.min(
-            successfulReviews - 1,
-            REVIEW_INTERVALS_HOURS.length - 1
-        );
-
-
-    return REVIEW_INTERVALS_HOURS[index];
-
+  return REVIEW_INTERVALS_HOURS[index];
 }
 
 /* =====================================================
@@ -246,1100 +121,580 @@ function getCurrentIntervalHours(stats) {
    ===================================================== */
 
 function formatInterval(hours) {
+  if (hours < 24) {
+    return hours + "h";
+  }
 
-    if (hours < 24) {
-
-        return hours + "h";
-
-    }
-
-
-    return Math.round(hours / 24) + "d";
-
+  return Math.round(hours / 24) + "d";
 }
 
 /* =====================================================
    IS DUE
    ===================================================== */
 
-function isDue(
-    word,
-    progress,
-    now = Date.now()
-) {
+function isDue(word, progress, now = Date.now()) {
+  const stats = progress[word.id];
 
-    const stats =
-        progress[word.id];
+  if (!stats) {
+    return true;
+  }
 
+  if (!stats.nextReview) {
+    return true;
+  }
 
-    if (!stats) {
-        return true;
-    }
-
-
-    if (!stats.nextReview) {
-        return true;
-    }
-
-
-    return stats.nextReview <= now;
-
+  return stats.nextReview <= now;
 }
-
 
 /* =====================================================
    INCORRECT SINCE CORRECT
    ===================================================== */
 
 function getIncorrectSinceCorrect(stats) {
-
-    if (!stats) {
-        return 0;
-    }
-
-
-    if (
-        typeof stats.incorrectSinceCorrect ===
-        "number"
-    ) {
-
-        return stats.incorrectSinceCorrect;
-
-    }
-
-
+  if (!stats) {
     return 0;
+  }
 
+  if (typeof stats.incorrectSinceCorrect === "number") {
+    return stats.incorrectSinceCorrect;
+  }
+
+  return 0;
 }
-
 
 /* =====================================================
    SELECTION MODE
    ===================================================== */
 
 function getSelectionMode() {
-
-    return SELECTION_MODES[
-        selectionModeIndex
-    ];
-
+  return SELECTION_MODES[selectionModeIndex];
 }
-
 
 /* =====================================================
    SORT DUE WORDS
    ===================================================== */
 
-function sortDueWords(
-    dueWords,
-    progress
-) {
+function sortDueWords(dueWords, progress) {
+  const mode = getSelectionMode();
 
-    const mode =
-        getSelectionMode();
-
-
-    /* =================================================
+  /* =================================================
        LEARNT
        ================================================= */
 
-    if (mode === "Learnt") {
+  if (mode === "Learnt") {
+    dueWords.sort((a, b) => {
+      const aStats = progress[a.id];
 
-        dueWords.sort((a, b) => {
+      const bStats = progress[b.id];
 
-            const aStats =
-                progress[a.id];
+      const aInterval = getCurrentIntervalHours(aStats);
 
-            const bStats =
-                progress[b.id];
+      const bInterval = getCurrentIntervalHours(bStats);
 
+      if (aInterval !== bInterval) {
+        return bInterval - aInterval;
+      }
 
-            const aInterval =
-                getCurrentIntervalHours(
-                    aStats
-                );
+      const aAttempts = aStats ? (Number(aStats.correct) || 0) + (Number(aStats.incorrect) || 0) : 0;
 
-            const bInterval =
-                getCurrentIntervalHours(
-                    bStats
-                );
+      const bAttempts = bStats ? (Number(bStats.correct) || 0) + (Number(bStats.incorrect) || 0) : 0;
 
+      if (aAttempts !== bAttempts) {
+        return bAttempts - aAttempts;
+      }
 
-            if (
-                aInterval !==
-                bInterval
-            ) {
+      const aNext = aStats && aStats.nextReview ? aStats.nextReview : 0;
 
-                return (
-                    bInterval -
-                    aInterval
-                );
+      const bNext = bStats && bStats.nextReview ? bStats.nextReview : 0;
 
-            }
+      return aNext - bNext;
+    });
 
+    return dueWords;
+  }
 
-            const aAttempts =
-                aStats
-                    ? (Number(aStats.correct) || 0) +
-                    (Number(aStats.incorrect) || 0)
-                    : 0;
-
-
-            const bAttempts =
-                bStats
-                    ? (Number(bStats.correct) || 0) +
-                    (Number(bStats.incorrect) || 0)
-                    : 0;
-
-
-            if (
-                aAttempts !==
-                bAttempts
-            ) {
-
-                return (
-                    bAttempts -
-                    aAttempts
-                );
-
-            }
-
-
-            const aNext =
-                aStats &&
-                    aStats.nextReview
-                    ? aStats.nextReview
-                    : 0;
-
-
-            const bNext =
-                bStats &&
-                    bStats.nextReview
-                    ? bStats.nextReview
-                    : 0;
-
-
-            return aNext - bNext;
-
-        });
-
-
-        return dueWords;
-
-    }
-
-
-    /* =================================================
+  /* =================================================
        LEAST LEARNT
        ================================================= */
 
-    if (mode === "Least Learnt") {
+  if (mode === "Least Learnt") {
+    dueWords.sort((a, b) => {
+      const aStats = progress[a.id];
 
-        dueWords.sort((a, b) => {
+      const bStats = progress[b.id];
 
-            const aStats =
-                progress[a.id];
+      const aInterval = getCurrentIntervalHours(aStats);
 
-            const bStats =
-                progress[b.id];
+      const bInterval = getCurrentIntervalHours(bStats);
 
+      if (aInterval !== bInterval) {
+        return aInterval - bInterval;
+      }
 
-            const aInterval =
-                getCurrentIntervalHours(
-                    aStats
-                );
+      const aNext = aStats && aStats.nextReview ? aStats.nextReview : 0;
 
-            const bInterval =
-                getCurrentIntervalHours(
-                    bStats
-                );
+      const bNext = bStats && bStats.nextReview ? bStats.nextReview : 0;
 
+      return aNext - bNext;
+    });
 
-            if (
-                aInterval !==
-                bInterval
-            ) {
+    return dueWords;
+  }
 
-                return (
-                    aInterval -
-                    bInterval
-                );
-
-            }
-
-
-            const aNext =
-                aStats &&
-                    aStats.nextReview
-                    ? aStats.nextReview
-                    : 0;
-
-
-            const bNext =
-                bStats &&
-                    bStats.nextReview
-                    ? bStats.nextReview
-                    : 0;
-
-
-            return aNext - bNext;
-
-        });
-
-
-        return dueWords;
-
-    }
-
-
-    /* =================================================
+  /* =================================================
        HARDEST
        ================================================= */
 
-    if (mode === "Hardest") {
+  if (mode === "Hardest") {
+    dueWords.sort((a, b) => {
+      const aStats = progress[a.id];
 
-        dueWords.sort((a, b) => {
+      const bStats = progress[b.id];
 
-            const aStats =
-                progress[a.id];
+      const aIncorrect = getIncorrectSinceCorrect(aStats);
 
-            const bStats =
-                progress[b.id];
+      const bIncorrect = getIncorrectSinceCorrect(bStats);
 
+      if (aIncorrect !== bIncorrect) {
+        return bIncorrect - aIncorrect;
+      }
 
-            const aIncorrect =
-                getIncorrectSinceCorrect(
-                    aStats
-                );
+      const aInterval = getCurrentIntervalHours(aStats);
 
+      const bInterval = getCurrentIntervalHours(bStats);
 
-            const bIncorrect =
-                getIncorrectSinceCorrect(
-                    bStats
-                );
+      return aInterval - bInterval;
+    });
 
+    return dueWords;
+  }
 
-            if (
-                aIncorrect !==
-                bIncorrect
-            ) {
-
-                return (
-                    bIncorrect -
-                    aIncorrect
-                );
-
-            }
-
-
-            const aInterval =
-                getCurrentIntervalHours(
-                    aStats
-                );
-
-
-            const bInterval =
-                getCurrentIntervalHours(
-                    bStats
-                );
-
-
-            return (
-                aInterval -
-                bInterval
-            );
-
-        });
-
-
-        return dueWords;
-
-    }
-
-
-    /* =================================================
+  /* =================================================
        MOST ATTEMPTS
        ================================================= */
 
-    if (mode === "Most Attempts") {
+  if (mode === "Most Attempts") {
+    dueWords.sort((a, b) => {
+      const aStats = progress[a.id];
 
-        dueWords.sort((a, b) => {
+      const bStats = progress[b.id];
 
-            const aStats =
-                progress[a.id];
+      const aAttempts = aStats ? (Number(aStats.correct) || 0) + (Number(aStats.incorrect) || 0) : 0;
 
-            const bStats =
-                progress[b.id];
+      const bAttempts = bStats ? (Number(bStats.correct) || 0) + (Number(bStats.incorrect) || 0) : 0;
 
+      if (aAttempts !== bAttempts) {
+        return bAttempts - aAttempts;
+      }
 
-            const aAttempts =
-                aStats
-                    ? (Number(aStats.correct) || 0) +
-                    (Number(aStats.incorrect) || 0)
-                    : 0;
+      const aIncorrect = getIncorrectSinceCorrect(aStats);
 
+      const bIncorrect = getIncorrectSinceCorrect(bStats);
 
-            const bAttempts =
-                bStats
-                    ? (Number(bStats.correct) || 0) +
-                    (Number(bStats.incorrect) || 0)
-                    : 0;
+      if (aIncorrect !== bIncorrect) {
+        return bIncorrect - aIncorrect;
+      }
 
+      const aInterval = getCurrentIntervalHours(aStats);
 
-            if (
-                aAttempts !==
-                bAttempts
-            ) {
+      const bInterval = getCurrentIntervalHours(bStats);
 
-                return (
-                    bAttempts -
-                    aAttempts
-                );
-
-            }
-
-
-            const aIncorrect =
-                getIncorrectSinceCorrect(
-                    aStats
-                );
-
-
-            const bIncorrect =
-                getIncorrectSinceCorrect(
-                    bStats
-                );
-
-
-            if (
-                aIncorrect !==
-                bIncorrect
-            ) {
-
-                return (
-                    bIncorrect -
-                    aIncorrect
-                );
-
-            }
-
-
-            const aInterval =
-                getCurrentIntervalHours(
-                    aStats
-                );
-
-
-            const bInterval =
-                getCurrentIntervalHours(
-                    bStats
-                );
-
-
-            return (
-                aInterval -
-                bInterval
-            );
-
-        });
-
-
-        return dueWords;
-
-    }
-
+      return aInterval - bInterval;
+    });
 
     return dueWords;
+  }
 
+  return dueWords;
 }
-
 
 /* =====================================================
    CREATE WORD GRID
    ===================================================== */
 
 function createWordGrid() {
+  const grid = document.getElementById("wordGrid");
 
-    const grid =
-        document.getElementById(
-            "wordGrid"
-        );
+  grid.innerHTML = "";
 
+  const reviewIds = getReviewWords();
 
-    grid.innerHTML = "";
+  const progress = getProgress();
 
+  /*
+   * Only words that have been marked
+   * for vocabulary review appear here.
+   */
 
-    const reviewIds =
-        getReviewWords();
+  const reviewWords = allStoryWords.filter((word) => reviewIds.some((id) => String(id) === String(word.id)));
 
+  reviewWords.forEach((word) => {
+    const button = document.createElement("button");
 
-    const progress =
-        getProgress();
+    button.className = "word-choice excluded";
 
+    button.dataset.id = word.id;
 
-    /*
-     * Only words that have been marked
-     * for vocabulary review appear here.
-     */
-
-    const reviewWords =
-        allStoryWords.filter(word =>
-            reviewIds.some(
-                id =>
-                    String(id) ===
-                    String(word.id)
-            )
-        );
-
-
-    reviewWords.forEach(word => {
-
-        const button =
-            document.createElement(
-                "button"
-            );
-
-
-        button.className =
-            "word-choice excluded";
-
-
-        button.dataset.id =
-            word.id;
-
-
-        /* =================================================
+    /* =================================================
            HEBREW
            ================================================= */
 
-        const hebrew =
-            document.createElement(
-                "span"
-            );
+    const hebrew = document.createElement("span");
 
+    hebrew.className = "hebrew-word";
 
-        hebrew.className =
-            "hebrew-word";
+    hebrew.textContent = word.root;
 
+    button.appendChild(hebrew);
 
-        hebrew.textContent =
-            word.root;
-
-
-        button.appendChild(
-            hebrew
-        );
-
-
-        /* =================================================
+    /* =================================================
            SRS STATUS
            ================================================= */
 
-        const status =
-            document.createElement(
-                "span"
-            );
+    const status = document.createElement("span");
 
+    status.className = "word-progress";
 
-        status.className =
-            "word-progress";
+    updateProgressDisplay(button, status, progress[word.id]);
 
+    button.appendChild(status);
 
-        updateProgressDisplay(
-            button,
-            status,
-            progress[word.id]
-        );
-
-
-        button.appendChild(
-            status
-        );
-
-
-        /* =================================================
+    /* =================================================
            DELETE CROSS
            ================================================= */
 
-        if (deleteMode) {
+    if (deleteMode) {
+      const cross = document.createElement("span");
 
-            const cross =
-                document.createElement(
-                    "span"
-                );
+      cross.className = "delete-cross";
 
+      cross.textContent = "×";
 
-            cross.className =
-                "delete-cross";
+      cross.title = "Delete word";
 
+      cross.onclick = (event) => {
+        event.stopPropagation();
 
-            cross.textContent =
-                "×";
+        deleteWord(word.id);
+      };
 
+      button.appendChild(cross);
+    }
 
-            cross.title =
-                "Delete word";
-
-
-            cross.onclick =
-                event => {
-
-                    event.stopPropagation();
-
-                    deleteWord(
-                        word.id
-                    );
-
-                };
-
-
-            button.appendChild(
-                cross
-            );
-
-        }
-
-
-        /* =================================================
+    /* =================================================
            MANUAL SELECTION
            ================================================= */
 
-        button.onclick = () => {
+    button.onclick = () => {
+      if (deleteMode) {
+        return;
+      }
 
-            if (deleteMode) {
-                return;
-            }
+      if (button.classList.contains("selected")) {
+        button.classList.remove("selected");
 
+        button.classList.add("excluded");
+      } else {
+        button.classList.remove("excluded");
 
-            if (
-                button.classList.contains(
-                    "selected"
-                )
-            ) {
+        button.classList.add("selected");
+      }
 
-                button.classList.remove(
-                    "selected"
-                );
+      updateSelectedCount();
+    };
 
-                button.classList.add(
-                    "excluded"
-                );
+    grid.appendChild(button);
+  });
 
-            } else {
-
-                button.classList.remove(
-                    "excluded"
-                );
-
-                button.classList.add(
-                    "selected"
-                );
-
-            }
-
-
-            updateSelectedCount();
-
-        };
-
-
-        grid.appendChild(
-            button
-        );
-
-    });
-
-
-    updateSelectedCount();
-
+  updateSelectedCount();
 }
-
 
 /* =====================================================
    DISPLAY SRS STATUS
    ===================================================== */
 
-function updateProgressDisplay(
-    button,
-    element,
-    stats
-) {
+function updateProgressDisplay(button, element, stats) {
+  button.classList.remove(
+    "progress-correct",
+    "progress-red-1",
+    "progress-red-2",
+    "progress-red-3",
+    "progress-red-4",
+    "progress-red-5",
+  );
 
-    button.classList.remove(
-        "progress-correct",
-        "progress-red-1",
-        "progress-red-2",
-        "progress-red-3",
-        "progress-red-4",
-        "progress-red-5"
-    );
+  const intervalHours = getCurrentIntervalHours(stats);
 
+  const interval = formatInterval(intervalHours);
 
-    const intervalHours =
-        getCurrentIntervalHours(
-            stats
-        );
+  const due = !stats || !stats.nextReview || stats.nextReview <= Date.now();
 
+  if (due) {
+    button.classList.add("progress-red-1");
 
-    const interval =
-        formatInterval(
-            intervalHours
-        );
+    element.textContent = " " + interval;
 
+    return;
+  }
 
-    const due =
-        !stats ||
-        !stats.nextReview ||
-        stats.nextReview <= Date.now();
+  button.classList.add("progress-correct");
 
-
-    if (due) {
-
-        button.classList.add(
-            "progress-red-1"
-        );
-
-
-        element.textContent =
-            " " + interval;
-
-
-        return;
-
-    }
-
-
-    button.classList.add(
-        "progress-correct"
-    );
-
-
-    element.textContent =
-        " " + interval;
-
+  element.textContent = " " + interval;
 }
-
 
 /* =====================================================
    SELECT DUE WORDS
    ===================================================== */
 
 function selectDueWords() {
+  const progress = getProgress();
 
-    const progress =
-        getProgress();
+  const reviewIds = getReviewWords();
 
+  const now = Date.now();
 
-    const reviewIds =
-        getReviewWords();
+  let dueWords = allStoryWords.filter((word) => {
+    const isInReview = reviewIds.some((id) => String(id) === String(word.id));
 
+    return isInReview && isDue(word, progress, now);
+  });
 
-    const now =
-        Date.now();
+  dueWords = sortDueWords(dueWords, progress);
 
+  /*
+   * Clear current selections.
+   */
 
-    let dueWords =
-        allStoryWords.filter(word => {
+  document.querySelectorAll(".word-choice").forEach((button) => {
+    button.classList.remove("selected");
 
-            const isInReview =
-                reviewIds.some(
-                    id =>
-                        String(id) ===
-                        String(word.id)
-                );
+    button.classList.add("excluded");
+  });
 
+  /*
+   * Automatically select up to Max Words.
+   */
 
-            return (
-                isInReview &&
-                isDue(
-                    word,
-                    progress,
-                    now
-                )
-            );
+  dueWords.slice(0, maxWords).forEach((word) => {
+    const button = Array.from(document.querySelectorAll(".word-choice")).find(
+      (element) => String(element.dataset.id) === String(word.id),
+    );
 
-        });
+    if (button) {
+      button.classList.remove("excluded");
 
+      button.classList.add("selected");
+    }
+  });
 
-    dueWords =
-        sortDueWords(
-            dueWords,
-            progress
-        );
-
-
-    /*
-     * Clear current selections.
-     */
-
-    document
-        .querySelectorAll(
-            ".word-choice"
-        )
-        .forEach(button => {
-
-            button.classList.remove(
-                "selected"
-            );
-
-            button.classList.add(
-                "excluded"
-            );
-
-        });
-
-
-    /*
-     * Automatically select up to Max Words.
-     */
-
-    dueWords
-        .slice(
-            0,
-            maxWords
-        )
-        .forEach(word => {
-
-            const button =
-                Array.from(
-                    document.querySelectorAll(
-                        ".word-choice"
-                    )
-                ).find(
-                    element =>
-                        String(
-                            element.dataset.id
-                        ) ===
-                        String(word.id)
-                );
-
-
-            if (button) {
-
-                button.classList.remove(
-                    "excluded"
-                );
-
-                button.classList.add(
-                    "selected"
-                );
-
-            }
-
-        });
-
-
-    updateSelectedCount();
-
+  updateSelectedCount();
 }
-
 
 /* =====================================================
    UPDATE SELECTION COUNT
    ===================================================== */
 
 function updateSelectedCount() {
+  const selected = document.querySelectorAll(".word-choice.selected").length;
 
-    const selected =
-        document.querySelectorAll(
-            ".word-choice.selected"
-        ).length;
+  const reviewIds = getReviewWords();
 
+  const progress = getProgress();
 
-    const reviewIds =
-        getReviewWords();
+  const due = allStoryWords.filter((word) => {
+    const inReview = reviewIds.some((id) => String(id) === String(word.id));
 
+    return inReview && isDue(word, progress);
+  }).length;
 
-    const progress =
-        getProgress();
-
-
-const due =
-    allStoryWords.filter(word => {
-
-            const inReview =
-                reviewIds.some(
-                    id =>
-                        String(id) ===
-                        String(word.id)
-                );
-
-
-            return (
-                inReview &&
-                isDue(
-                    word,
-                    progress
-                )
-            );
-
-        }).length;
-
-
-    document.getElementById(
-        "selectedCount"
-    ).textContent =
-        selected +
-        " selected • " +
-        due +
-        " due";
-
+  document.getElementById("selectedCount").textContent = selected + " selected • " + due + " due";
 }
-
 
 /* =====================================================
    SELECTION MODE
    ===================================================== */
 
-const selectionModeButton =
-    document.getElementById(
-        "selectionMode"
-    );
+const selectionModeButton = document.getElementById("selectionMode");
 
-
-selectionModeButton.textContent =
-    getSelectionMode();
-
+selectionModeButton.textContent = getSelectionMode();
 
 selectionModeButton.onclick = () => {
+  selectionModeIndex++;
 
-    selectionModeIndex++;
+  if (selectionModeIndex >= SELECTION_MODES.length) {
+    selectionModeIndex = 0;
+  }
 
+  selectionModeButton.textContent = getSelectionMode();
 
-    if (
-        selectionModeIndex >=
-        SELECTION_MODES.length
-    ) {
-
-        selectionModeIndex = 0;
-
-    }
-
-
-    selectionModeButton.textContent =
-        getSelectionMode();
-
-
-    selectDueWords();
-
+  selectDueWords();
 };
-
 
 /* =====================================================
    RANDOM
    ===================================================== */
 
-document.getElementById(
-    "randomWords"
-).onclick = () => {
+document.getElementById("randomWords").onclick = () => {
+  const grid = document.getElementById("wordGrid");
 
-    const grid =
-        document.getElementById(
-            "wordGrid"
-        );
+  const buttons = Array.from(grid.querySelectorAll(".word-choice"));
 
+  for (let i = buttons.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
 
-    const buttons =
-        Array.from(
-            grid.querySelectorAll(
-                ".word-choice"
-            )
-        );
+    [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
+  }
 
-
-    for (
-        let i = buttons.length - 1;
-        i > 0;
-        i--
-    ) {
-
-        const j =
-            Math.floor(
-                Math.random() *
-                (i + 1)
-            );
-
-
-        [
-            buttons[i],
-            buttons[j]
-        ] = [
-                buttons[j],
-                buttons[i]
-            ];
-
-    }
-
-
-    buttons.forEach(button => {
-
-        grid.appendChild(
-            button
-        );
-
-    });
-
+  buttons.forEach((button) => {
+    grid.appendChild(button);
+  });
 };
-
 
 /* =====================================================
    MAX WORDS
    ===================================================== */
 
-document.getElementById(
-    "maxWords"
-).onclick = () => {
+document.getElementById("maxWords").onclick = () => {
+  const progress = getProgress();
 
-    const progress =
-        getProgress();
+  const now = Date.now();
 
-    const now =
-        Date.now();
+  const reviewIds = getReviewWords();
 
-    const reviewIds =
-        getReviewWords();
+  const dueCount = allStoryWords.filter((word) => {
+    const isInReview = reviewIds.some((id) => String(id) === String(word.id));
 
-const dueCount =
-    allStoryWords.filter(word => {
+    return isInReview && isDue(word, progress, now);
+  }).length;
 
-            const isInReview =
-                reviewIds.some(
-                    id =>
-                        String(id) ===
-                        String(word.id)
-                );
-
-            return (
-                isInReview &&
-                isDue(
-                    word,
-                    progress,
-                    now
-                )
-            );
-
-        }).length;
-
-
-    /* No due words */
-    if (dueCount === 0) {
-
-        maxWords = 0;
-
-    }
-
+  /* No due words */
+  if (dueCount === 0) {
+    maxWords = 0;
+  } else if (maxWords >= dueCount) {
     /* Already at the maximum — reset to 5 */
-    else if (maxWords >= dueCount) {
-
-        maxWords =
-            Math.min(5, dueCount);
-
-    }
-
+    maxWords = Math.min(5, dueCount);
+  } else {
     /* Increase by 5, but never exceed due count */
-    else {
+    maxWords = Math.min(maxWords + 5, dueCount);
+  }
 
-        maxWords =
-            Math.min(
-                maxWords + 5,
-                dueCount
-            );
+  document.getElementById("maxWords").textContent = "Max Words (" + maxWords + ")";
 
-    }
-
-
-    document.getElementById(
-        "maxWords"
-    ).textContent =
-        "Max Words (" +
-        maxWords +
-        ")";
-
-
-    selectDueWords();
-
+  selectDueWords();
 };
-
 
 /* =====================================================
    RESET PROGRESS
    ===================================================== */
 
-document.getElementById(
-    "resetProgress"
-).onclick = () => {
+document.getElementById("resetProgress").onclick = async () => {
+  const confirmed = confirm("Are you sure you want to reset all story vocabulary progress?");
 
-    const confirmed =
-        confirm(
-            "Are you sure you want to reset all story vocabulary progress?"
-        );
+  if (!confirmed) {
+    return;
+  }
 
+  /*
+   * Reset SRS progress only.
+   *
+   * The vocabulary review list remains.
+   */
 
-    if (!confirmed) {
-        return;
-    }
+  await clearStoryVocabProgress();
 
+  createWordGrid();
 
-    /*
-     * Reset SRS progress only.
-     *
-     * The vocabulary review list remains.
-     */
-
-    localStorage.removeItem(
-        PROGRESS_STORAGE_KEY
-    );
-
-
-    createWordGrid();
-
-    selectDueWords();
-
+  selectDueWords();
 };
-
 
 /* =====================================================
    DELETE WORD
    ===================================================== */
 
-function deleteWord(wordId) {
+async function deleteWord(wordId) {
+  /*
+   * Delete the word from the review list
+   * and remove its SRS progress.
+   *
+   * The manager also records a deletion
+   * tombstone and synchronises with Firebase.
+   */
 
-    let reviewIds =
-        getReviewWords();
+  await deleteStoryVocabWord(wordId);
 
+  /*
+   * Rebuild the page.
+   */
 
-    reviewIds =
-        reviewIds.filter(
-            id =>
-                String(id) !==
-                String(wordId)
-        );
+  createWordGrid();
 
+  selectDueWords();
+}
 
-    saveReviewWords(
-        reviewIds
-    );
+/* =====================================================
+   DELETE MODE
+   ===================================================== */
 
+document.getElementById("deleteWords").onclick = enableDeleteMode;
 
-    /*
-     * Remove SRS progress.
-     */
+function enableDeleteMode() {
+  deleteMode = !deleteMode;
 
-    const progress =
-        getProgress();
+  const deleteButton = document.getElementById("deleteWords");
 
+  if (deleteMode) {
+    deleteButton.classList.add("active");
 
-    delete progress[wordId];
+    deleteButton.textContent = "Done";
+  } else {
+    deleteButton.classList.remove("active");
 
+    deleteButton.textContent = "Delete";
+  }
 
-    saveProgress(
-        progress
-    );
+  createWordGrid();
+}
 
+/* =====================================================
+   START TEST
+   ===================================================== */
 
-    /*
-     * Rebuild the page.
-     */
+document.getElementById("startTest").onclick = () => {
+  selectedWords = [];
+
+  document.querySelectorAll(".word-choice.selected").forEach((button) => {
+    const word = allStoryWords.find((item) => String(item.id) === String(button.dataset.id));
+
+    if (word) {
+      selectedWords.push(word);
+    }
+  });
+
+  if (selectedWords.length === 0) {
+    alert("There are no words selected for this test.");
+
+    return;
+  }
+
+  /*
+   * Save only the IDs.
+   *
+   * The test page will reconstruct
+   * the words from all story data files.
+   */
+
+  localStorage.setItem(SELECTED_STORAGE_KEY, JSON.stringify(selectedWords.map((word) => word.id)));
+
+  window.location.href = "story_vocab_test.html";
+};
+
+/* =====================================================
+   INITIALISE
+   ===================================================== */
+
+async function initialiseSelection() {
+
+    await initialiseStoryVocabProgress();
 
     createWordGrid();
 
@@ -1347,134 +702,4 @@ function deleteWord(wordId) {
 
 }
 
-
-/* =====================================================
-   DELETE MODE
-   ===================================================== */
-
-document.getElementById(
-    "deleteWords"
-).onclick =
-    enableDeleteMode;
-
-
-function enableDeleteMode() {
-
-    deleteMode =
-        !deleteMode;
-
-
-    const deleteButton =
-        document.getElementById(
-            "deleteWords"
-        );
-
-
-    if (deleteMode) {
-
-        deleteButton.classList.add(
-            "active"
-        );
-
-        deleteButton.textContent =
-            "Done";
-
-    } else {
-
-        deleteButton.classList.remove(
-            "active"
-        );
-
-        deleteButton.textContent =
-            "Delete";
-
-    }
-
-
-    createWordGrid();
-
-}
-
-
-/* =====================================================
-   START TEST
-   ===================================================== */
-
-document.getElementById(
-    "startTest"
-).onclick = () => {
-
-    selectedWords = [];
-
-
-    document
-        .querySelectorAll(
-            ".word-choice.selected"
-        )
-        .forEach(button => {
-
-const word =
-    allStoryWords.find(
-                    item =>
-                        String(item.id) ===
-                        String(
-                            button.dataset.id
-                        )
-                );
-
-
-            if (word) {
-
-                selectedWords.push(
-                    word
-                );
-
-            }
-
-        });
-
-
-    if (
-        selectedWords.length === 0
-    ) {
-
-        alert(
-            "There are no words selected for this test."
-        );
-
-        return;
-
-    }
-
-
-    /*
-     * Save only the IDs.
-     *
-     * The test page will reconstruct
-     * the words from all story data files.
-     */
-
-    localStorage.setItem(
-        SELECTED_STORAGE_KEY,
-        JSON.stringify(
-            selectedWords.map(
-                word =>
-                    word.id
-            )
-        )
-    );
-
-
-    window.location.href =
-        "story_vocab_test.html";
-
-};
-
-
-/* =====================================================
-   INITIALISE
-   ===================================================== */
-
-createWordGrid();
-
-selectDueWords();
+initialiseSelection();

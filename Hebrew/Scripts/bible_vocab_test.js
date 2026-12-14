@@ -1,3 +1,9 @@
+import {
+    initialiseBibleVocabProgress,
+    getBibleVocabProgress,
+    saveBibleVocabProgress
+} from "./bible_vocab_progress.js";
+
 /* =====================================================
    BIBLE VOCABULARY TEST
    ===================================================== */
@@ -155,36 +161,7 @@ function resetCheckButtons() {
 
 function getProgress() {
 
-    const saved =
-        localStorage.getItem(
-            "bibleVocabProgress"
-        );
-
-
-    if (!saved) {
-
-        return {};
-
-    }
-
-
-    try {
-
-        return JSON.parse(
-            saved
-        );
-
-    }
-    catch (error) {
-
-        console.error(
-            "Could not read Bible vocabulary progress:",
-            error
-        );
-
-        return {};
-
-    }
+    return getBibleVocabProgress();
 
 }
 
@@ -195,12 +172,7 @@ function getProgress() {
 
 function saveProgress(progress) {
 
-    localStorage.setItem(
-        "bibleVocabProgress",
-        JSON.stringify(
-            progress
-        )
-    );
+    return saveBibleVocabProgress(progress);
 
 }
 
@@ -406,31 +378,44 @@ function recordResult(correct) {
 
 
 /* =====================================================
-   GET SELECTED WORDS
+   GET SELECTED WORDS AND INITIALISE PROGRESS
    ===================================================== */
 
-const savedSelection =
-    localStorage.getItem(
-        "bibleVocabSelectedWords"
-    );
+async function initialiseTest() {
+
+    /*
+     * Load and synchronise progress first.
+     */
+
+    await initialiseBibleVocabProgress();
 
 
-if (!savedSelection) {
+    /*
+     * Retrieve the selected words.
+     */
 
-    window.location.href =
-        "bible_vocab_select.html";
+    const savedSelection =
+        localStorage.getItem(
+            "bibleVocabSelectedWords"
+        );
 
-}
-else {
+
+    if (!savedSelection) {
+
+        window.location.href =
+            "bible_vocab_select.html";
+
+        return;
+
+    }
+
 
     let selectedIds;
 
     try {
 
         selectedIds =
-            JSON.parse(
-                savedSelection
-            );
+            JSON.parse(savedSelection);
 
     }
     catch (error) {
@@ -462,21 +447,27 @@ else {
     roundIncorrectWords = [];
 
 
-    if (
-        selectedWords.length === 0
-    ) {
+    if (selectedWords.length === 0) {
 
         window.location.href =
             "bible_vocab_select.html";
 
-    }
-    else {
-
-        showWord();
+        return;
 
     }
+
+
+    /*
+     * Show the first question only after
+     * progress has been loaded.
+     */
+
+    showWord();
 
 }
+
+
+initialiseTest();
 
 
 /* =====================================================
