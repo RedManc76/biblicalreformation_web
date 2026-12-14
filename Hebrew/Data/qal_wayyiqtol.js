@@ -22,7 +22,7 @@ const data = [
   },
   {
     id: "wayyiqtol-3fp",
-    heb: "וַתִּקְטֹלְנָה",
+    heb: "וַתִּקְטֹ֫לְנָה",
     label: "3fp",
     english: "and they (f.) killed",
     type: "3fp"
@@ -50,7 +50,7 @@ const data = [
   },
   {
     id: "wayyiqtol-2fp",
-    heb: "וַתִּקְטֹלְנָה",
+    heb: "וַתִּקְטֹ֫לְנָה",
     label: "2fp",
     english: "and you (f.pl.) killed",
     type: "2fp"

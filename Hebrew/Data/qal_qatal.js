@@ -10,7 +10,7 @@ const data = [
 
   {
     id: "qatal-3fs",
-    heb: "קָטְלָה",
+    heb: "קָֽטְלָה",
     label: "3fs",
     english: "she killed",
     type: "3fs"
@@ -18,7 +18,7 @@ const data = [
 
   {
     id: "qatal-3cp",
-    heb: "קָטְלוּ",
+    heb: "קָֽטְלוּ",
     label: "3cp",
     english: "they killed",
     type: "3cp"
@@ -26,7 +26,7 @@ const data = [
 
   {
     id: "qatal-2ms",
-    heb: "קָטַלְתָּ",
+    heb: "קָטַ֫לְתָּ",
     label: "2ms",
     english: "you (m.sg.) killed",
     type: "2ms"
@@ -58,7 +58,7 @@ const data = [
 
   {
     id: "qatal-1cs",
-    heb: "קָטַלְתִּי",
+    heb: "קָטַ֫לְתִּי",
     label: "1cs",
     english: "I killed",
     type: "1cs"
@@ -66,7 +66,7 @@ const data = [
 
   {
     id: "qatal-1cp",
-    heb: "קָטַלְנוּ",
+    heb: "קָטַ֫לְנוּ",
     label: "1cp",
     english: "we killed",
     type: "1cp"

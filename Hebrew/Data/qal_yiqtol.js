@@ -26,7 +26,7 @@ type: "3mp"
 
 {
 id: "yiqtol-3fp",
-heb: "תִּקְטֹלְנָה",
+heb: "תִּקְטֹ֫לְנָה",
 label: "3fp",
 english: "they (f.) kill/will kill/would kill",
 type: "3fp"
@@ -58,7 +58,7 @@ type: "2mp"
 
 {
 id: "yiqtol-2fp",
-heb: "תִּקְטֹלְנָה",
+heb: "תִּקְטֹ֫לְנָה",
 label: "2fp",
 english: "you (f.pl.) kill/will kill/would kill",
 type: "2fp"
