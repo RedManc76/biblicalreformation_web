@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hebrew Absolute and Construct Test</title>
+
+  <link rel="stylesheet" href="./Style/general.css">
+  <link rel="stylesheet" href="./Style/construct.css">
+
+  <script>
+    document.documentElement.style.visibility = "hidden";
+  </script>
+
+  <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+
+      <h1>Hebrew Absolute and Construct Test</h1>
+
+      <p class="subtitle">
+        Identify whether the noun is absolute or construct.
+      </p>
+
+    </header>
+
+    <div class="stats">
+
+      <span>
+        Correct:
+        <span id="score">0</span>
+      </span>
+
+      <span>
+        Streak:
+        <span id="streak">0</span>
+      </span>
+
+      <span>
+        Question:
+        <span id="progress">0/30</span>
+      </span>
+
+    </div>
+
+    <main class="board">
+
+      <p class="instruction">
+        Is the highlighted noun phrase absolute or construct?
+      </p>
+
+      <section id="question"></section>
+
+      <div class="controls">
+
+        <button id="absolute" type="button">
+          Absolute
+        </button>
+
+        <button id="construct" type="button">
+          Construct
+        </button>
+
+      </div>
+
+      <div id="message"></div>
+
+      <div class="controls">
+
+        <button id="next" type="button" disabled>
+          Next
+        </button>
+
+        <button id="reset" type="button">
+          New test
+        </button>
+
+        <a href="index.html" class="back-button">
+          Back to Tests
+        </a>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="./Data/construct.js"></script>
+  <script src="./Scripts/construct.js"></script>
+
+</body>
+</html>

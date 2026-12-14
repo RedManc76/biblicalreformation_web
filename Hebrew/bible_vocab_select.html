@@ -1,92 +1,59 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
 
-<head>
-
-    <meta charset="utf-8">
-
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
     <title>Story Vocabulary Test</title>
 
-    <link rel="stylesheet" href="./Style/general.css">
-    <link rel="stylesheet" href="./Style/story_vocab_select.css">
+    <link rel="stylesheet" href="./Style/general.css" />
+    <link rel="stylesheet" href="./Style/story_vocab_select.css" />
 
     <script>
-        document.documentElement.style.visibility = "hidden";
+      document.documentElement.style.visibility = "hidden";
     </script>
 
     <script type="module" src="./Scripts/auth_guard.js"></script>
+  </head>
 
-</head>
-
-
-<body>
-
+  <body>
     <div class="wrap">
+      <h1>Bible Vocabulary Test</h1>
 
-        <h1>Bible Vocabulary Test</h1>
+      <p class="sub">Select the Bible vocabulary you want to practise.</p>
 
-        <p class="sub">
-            Select the Bible vocabulary you want to practise.
-        </p>
+      <div id="selectionPage">
+        <div class="start-area">
+          <button id="startTest">Start Test</button>
 
+          <button id="selectionMode">Learnt</button>
 
-        <div id="selectionPage">
+          <button id="randomWords">Random</button>
 
-            <div class="start-area">
+          <button id="maxWords">Max Words (5)</button>
 
-                <button id="startTest">
-                    Start Test
-                </button>
+          <button id="resetProgress">Reset Progress</button>
 
-                <button id="selectionMode">
-                    Learnt
-                </button>
+          <button id="deleteWords">Delete</button>
 
-                <button id="randomWords">
-                    Random
-                </button>
-
-                <button id="maxWords">
-                    Max Words (5)
-                </button>
-
-                <button id="resetProgress">
-                    Reset Progress
-                </button>
-
-                <button id="deleteWords">
-                    Delete
-                </button>
-
-                <a href="index.html" class="back-button">
-                    Back to Tests
-                </a>
-
-            </div>
-
-
-            <div class="selection-info">
-
-                <span id="selectedCount"></span>
-
-            </div>
-
-
-            <div class="word-grid" id="wordGrid"></div>
-
+          <a href="index.html" class="back-button"> Back to Tests </a>
         </div>
 
-    </div>
+        <div class="selection-info">
+          <span id="selectedCount"></span>
+        </div>
 
+        <div class="word-grid" id="wordGrid"></div>
+      </div>
+    </div>
 
     <!-- =====================================================
      STORY DATA
      Add every story data file here
      ===================================================== -->
 
-   <script src="./Bible_data/bible_3.js"></script>
+    <script src="./Bible_data/bible_3.js"></script>
     <script src="./Bible_data/bible_4.js"></script>
     <script src="./Bible_data/bible_5.js"></script>
     <script src="./Bible_data/bible_6.js"></script>
@@ -126,8 +93,6 @@
     <script src="./bible_data/bible_40.js"></script>
     <script src="./bible_data/bible.js"></script>
 
-    <script src="./Scripts/bible_vocab_select.js"></script>
-
-</body>
-
+    <script type="module" src="./Scripts/bible_vocab_select.js"></script>
+  </body>
 </html>

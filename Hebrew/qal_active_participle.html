@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Hebrew Qal Active Participle — Drag & Drop</title>
+
+    <link rel="stylesheet" href="./Style/general.css" />
+    <link rel="stylesheet" href="./Style/drag_drop.css" />
+
+    <script>
+      document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="title-with-speaker">
+        <h1>Hebrew Qal Active Participle</h1>
+        <button id="paradigm-speaker" type="button" aria-label="Read entire paradigm">🔊</button>
+      </div>
+
+      <div class="stats">
+        <span>
+          Correct:
+          <span id="score">0</span>/10
+        </span>
+
+        <span>
+          Placed:
+          <span id="placed">0</span>/10
+        </span>
+      </div>
+
+      <main class="board">
+
+        <section class="person-section">
+
+          <div class="person-columns">
+
+            <div class="person-column">
+              <div class="column-heading">PLURAL</div>
+
+              <div class="slot" data-type="mp">
+                <div>
+                  <div class="label">mp</div>
+                  <div class="english">they (m.) killing / those who kill</div>
+                </div>
+                <div class="drop-area">
+                  <span class="drop-text">Drop here</span>
+                  <button class="speaker-button" type="button" aria-label="Read Hebrew">🔊</button>
+                </div>
+              </div>
+
+              <div class="slot" data-type="fp">
+                <div>
+                  <div class="label">fp</div>
+                  <div class="english">they (f.) killing / those who kill</div>
+                </div>
+                <div class="drop-area">
+                  <span class="drop-text">Drop here</span>
+                  <button class="speaker-button" type="button" aria-label="Read Hebrew">🔊</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="person-column">
+              <div class="column-heading">SINGULAR</div>
+
+              <div class="slot" data-type="ms">
+                <div>
+                  <div class="label">ms</div>
+                  <div class="english">he killing / one who kills</div>
+                </div>
+                <div class="drop-area">
+                  <span class="drop-text">Drop here</span>
+                  <button class="speaker-button" type="button" aria-label="Read Hebrew">🔊</button>
+                </div>
+              </div>
+
+              <div class="slot" data-type="fs1">
+                <div>
+                  <div class="label">fs</div>
+                  <div class="english">she killing / one who kills</div>
+                </div>
+                <div class="drop-area">
+                  <span class="drop-text">Drop here</span>
+                  <button class="speaker-button" type="button" aria-label="Read Hebrew">🔊</button>
+                </div>
+              </div>
+
+              <div class="slot" data-type="fs2">
+                <div>
+                  <div class="label">fs</div>
+                  <div class="english">she killing / one who kills</div>
+                </div>
+                <div class="drop-area">
+                  <span class="drop-text">Drop here</span>
+                  <button class="speaker-button" type="button" aria-label="Read Hebrew">🔊</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- DRAG BANK -->
+
+        <section>
+          <div class="pronouns" id="pronouns"></div>
+        </section>
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+          <button id="check">Check answers</button>
+          <button id="reset">New test</button>
+          <button id="flashcard">Flashcard</button>
+          <a href="index.html" class="back-button">Back to Tests</a>
+        </div>
+
+        <div id="message"></div>
+
+      </main>
+    </div>
+
+    <script>
+      window.paradigmSettings = {
+        name: "Qal Active Participle",
+        audioPrefix: "qal_active_participle",
+        paradigmOrder: [
+          "ms", "fs1", "fs2",
+          "mp", "fp",
+        ],
+      };
+    </script>
+
+    <script src="./Data/qal_active_participle.js"></script>
+    <script src="./Scripts/hebrew_speech.js"></script>
+    <script src="./Scripts/drag_drop.js"></script>
+    <script src="./Scripts/flashcard.js"></script>
+  </body>
+</html>

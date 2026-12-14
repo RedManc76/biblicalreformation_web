@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hebrew Cardinal Numbers Test</title>
+
+  <link rel="stylesheet" href="./Style/general.css">
+  <link rel="stylesheet" href="./Style/cardinal_numbers.css">
+
+  <script>
+    document.documentElement.style.visibility = "hidden";
+  </script>
+
+  <script type="module" src="./Scripts/auth_guard.js"></script>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+
+      <h1>Hebrew Cardinal Numbers</h1>
+
+      <p class="subtitle">
+        Read the Hebrew number and enter its numerical value.
+      </p>
+
+    </header>
+
+    <div class="stats">
+
+      <span>
+        Correct:
+        <span id="score">0</span>
+      </span>
+
+      <span>
+        Streak:
+        <span id="streak">0</span>
+      </span>
+
+      <span>
+        Question:
+        <span id="progress">0/50</span>
+      </span>
+
+    </div>
+
+    <main class="board">
+
+      <p class="instruction">
+        What number does this Hebrew expression represent?
+      </p>
+
+      <section id="question" class="hebrew"></section>
+
+      <form id="answerForm" class="controls">
+
+        <input
+          type="number"
+          id="answer"
+          min="1"
+          max="20000"
+          step="1"
+          placeholder="Enter number"
+          required
+        >
+
+        <button type="submit" id="submit">
+          Check
+        </button>
+
+      </form>
+
+      <div id="message"></div>
+
+      <div class="controls">
+
+        <button id="next" type="button" disabled>
+          Next
+        </button>
+
+        <button id="reset" type="button">
+          New test
+        </button>
+
+        <a href="index.html" class="back-button">
+          Back to Tests
+        </a>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="./Data/cardinal_numbers.js"></script>
+  <script src="./Scripts/cardinal_numbers.js"></script>
+
+</body>
+</html>

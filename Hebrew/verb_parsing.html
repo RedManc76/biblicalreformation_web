@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblical Hebrew Qal Active Participles — Parsing Test</title>
+
+    <link rel="stylesheet" href="./Style/verb_parsing.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Biblical Hebrew Qal Active Participles — Parsing Test</h1>
+        <p class="subtitle">
+          Built using top-200 high-frequency Biblical Hebrew vocabulary with dropdown selection across all 11 parsing categories.
+        </p>
+        <div class="controls-bar">
+          <div class="progress-info" id="progressText">Word 1 of 14</div>
+          <details id="testDistribution" class="test-distribution">
+            <summary>Test Distribution</summary>
+
+            <h4>Conjugations</h4>
+
+            <div id="conjugationDistribution"></div>
+
+            <h4>Stems</h4>
+
+            <div id="stemDistribution"></div>
+          </details>
+
+          <div style="display: flex; gap: 10px; align-items: center">
+            <span class="score-badge" id="totalScoreBadge">Total Score: 0 / 154</span>
+            <button type="button" class="btn btn-primary" onclick="window.location.href = './verb_parsing_select.html'">Return to Selection</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="question-card" id="questionCard">
+        <div class="word-showcase">
+          <div class="hebrew-word" id="hebrewWord">שֹׁמֵר</div>
+          <div class="translit" id="translitWord">shōmēr</div>
+          <div class="context-hint" id="contextHint"></div>
+        </div>
+
+        <form
+          id="parsingForm"
+          onsubmit="
+            event.preventDefault();
+            checkCurrentAnswers();
+          "
+        >
+          <div class="form-grid">
+            <div class="field-group bible-only">
+              <label for="pos">Part of Speech (POS)</label>
+              <select id="pos" name="pos"></select>
+              <div class="answer-key-note" id="note-pos"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="stem">Stem</label>
+              <select id="stem" name="stem"></select>
+              <div class="answer-key-note" id="note-stem"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="conjugation">Conjugation</label>
+              <select id="conjugation" name="conjugation"></select>
+              <div class="answer-key-note" id="note-conjugation"></div>
+            </div>
+
+            <div class="field-group standard-only" style="display: none">
+              <label for="ending">Ending (Person, Gender, Number)</label>
+              <select id="ending" name="ending"></select>
+              <div class="answer-key-note" id="note-ending"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="person">Person</label>
+              <select id="person" name="person"></select>
+              <div class="answer-key-note" id="note-person"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender"></select>
+              <div class="answer-key-note" id="note-gender"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="number">Number</label>
+              <select id="number" name="number"></select>
+              <div class="answer-key-note" id="note-number"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="state">State</label>
+              <select id="state" name="state"></select>
+              <div class="answer-key-note" id="note-state"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="definiteness">Definiteness</label>
+              <select id="definiteness" name="definiteness"></select>
+              <div class="answer-key-note" id="note-definiteness"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="prefixes">Prefixes</label>
+              <select id="prefixes" name="prefixes"></select>
+              <div class="answer-key-note" id="note-prefixes"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="suffixes">Possessive Suffixes</label>
+              <select id="suffixes" name="suffixes"></select>
+              <div class="answer-key-note" id="note-suffixes"></div>
+            </div>
+
+            <div class="field-group bible-only">
+              <label for="root">Root</label>
+              <select id="root" name="root" class="hebrew-select"></select>
+              <div class="answer-key-note" id="note-root"></div>
+            </div>
+
+            <div class="field-group bible-only full-width">
+              <label for="translation">Translation</label>
+              <select id="translation" name="translation"></select>
+              <div class="answer-key-note" id="note-translation"></div>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline" onclick="prevQuestion()">← Previous</button>
+              <button type="button" class="btn btn-outline" onclick="nextQuestion()">Next →</button>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary" onclick="fillAndShowAnswers()">Fill Answer Key</button>
+              <button type="submit" class="btn btn-primary">Check Answers</button>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <div class="nav-pills" id="navPills"></div>
+
+      <div style="text-align: center; margin-top: 18px">
+        <button class="btn btn-outline" onclick="toggleSummary()">View Full Score Report</button>
+      </div>
+
+      <section class="summary-panel" id="summaryPanel">
+        <h2>Test Summary &amp; Score Report</h2>
+        <p id="summaryStats" style="margin-top: 6px; color: var(--muted)"></p>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Hebrew</th>
+              <th>Fields Correct</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="./Scripts/verb_parsing_test_loader.js"></script>
+  </body>
+</html>

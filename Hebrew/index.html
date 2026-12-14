@@ -1,298 +1,204 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Hebrew Tests</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="./Style/general.css">
-    <link rel="stylesheet" href="./Style/home.css">
+    <title>Biblical Hebrew Study</title>
 
-    <script>
-        document.documentElement.style.visibility = "hidden";
-    </script>
+    <link rel="stylesheet" href="Style/home.css">
 
     <script type="module" src="./Scripts/auth_guard.js"></script>
 </head>
 
-
 <body>
 
-    <div class="wrap">
+    <header class="top-bar">
+        <div class="brand">
+            <span class="brand-hebrew">לָמַד</span>
+            <div>
+                <h1>Biblical Hebrew</h1>
+                <p>Study and practice</p>
+            </div>
+        </div>
 
-        <h1>Hebrew Tests</h1>
+        <div class="account">
+            <span id="authStatus">Checking account...</span>
+            <button id="loginButton" onclick="location.href='auth.html'">
+                Sign in
+            </button>
+            <button id="logoutButton" style="display:none">
+                Sign out
+            </button>
+        </div>
+    </header>
 
-        <p class="subtitle">
-            Choose a test to begin studying Biblical Hebrew.
-        </p>
+    <main class="container">
 
-        <p class="subheading">
-            Translation
-        </p>
+        <div class="welcome">
+            <div>
+                <h2>Study Dashboard</h2>
+                <p>Choose an area of study to begin.</p>
+            </div>
+            <span class="welcome-hebrew">עִבְרִית</span>
+        </div>
 
-        <div class="tests">
+        <div class="study-grid">
 
-            <a class="test-card" href="bible_select.html">
-
-                <div class="test-title">
-                    Bible Translation
+            <section class="study-section">
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <h2>Reading and Vocabulary</h2>
                 </div>
 
-            </a>
+                <div class="exercise-grid">
+                    <a href="bible_select.html" class="exercise">
+                        <strong>Bible Translation</strong>
+                    </a>
+                    <a href="story_select.html" class="exercise">
+                        <strong>Hebrew Stories</strong>
+                    </a>
+                    <a href="bible_vocab_select.html" class="exercise">
+                        <strong>Bible Vocabulary</strong>
+                    </a>
+                    <a href="story_vocab_select.html" class="exercise">
+                        <strong>Story Vocabulary</strong>
+                    </a>
+                    <a href="gloss_select.html?set=y1_s1" class="exercise">
+                        <strong>Year 1a Vocabulary</strong>
+                    </a>
+                    <a href="gloss_select.html?set=y1_s2" class="exercise">
+                        <strong>Year 1b Vocabulary</strong>
+                    </a>
+                </div>
+            </section>
 
-            <a class="test-card" href="story_select.html">
-
-                <div class="test-title">
-                    Hebrew Stories
+            <section class="study-section">
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <h2>Letters and Sounds</h2>
                 </div>
 
-            </a>
+                <div class="exercise-grid">
+                    <a href="alphabet.html" class="exercise">
+                        <strong>The Alphabet</strong>
+                    </a>
+                    <a href="gutturals.html" class="exercise">
+                        <strong>Gutturals</strong>
+                    </a>
+                    <a href="pointing.html" class="exercise">
+                        <strong>Vowel Pointing</strong>
+                    </a>
+                    <a href="short_long.html" class="exercise">
+                        <strong>Short or Long Vowels?</strong>
+                    </a>
+                    <a href="syllables.html" class="exercise">
+                        <strong>Syllable Counting</strong>
+                    </a>
+                    <a href="tonic.html" class="exercise">
+                        <strong>Tonic Syllable</strong>
+                    </a>
+                    <a href="shewa.html" class="exercise">
+                        <strong>Shewa</strong>
+                    </a>
+                    <a href="dagesh.html" class="exercise">
+                        <strong>Dagesh</strong>
+                    </a>
+                </div>
+            </section>
+
+            <section class="study-section">
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <h2>Particles and Numbers</h2>
+                </div>
+
+                <div class="exercise-grid">
+                    <a href="interrogative_particle.html" class="exercise">
+                        <strong>Interrogative Particle</strong>
+                    </a>
+                    <a href="_article.html" class="exercise">
+                        <strong>Definite Article</strong>
+                    </a>
+                    <a href="waw_conjunction.html" class="exercise">
+                        <strong>Waw Conjunction</strong>
+                    </a>
+                    <a href="prepositions.html" class="exercise">
+                        <strong>Prepositions</strong>
+                    </a>
+                    <a href="cardinal_numbers.html" class="exercise">
+                        <strong>Cardinal Numbers</strong>
+                    </a>
+                </div>
+            </section>
+
+            <section class="study-section">
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <h2>Nouns and Pronouns</h2>
+                </div>
+
+                <div class="exercise-grid">
+                    <a href="noun.html" class="exercise">
+                        <strong>Nouns</strong>
+                    </a>
+                    <a href="construct.html" class="exercise">
+                        <strong>Construct State</strong>
+                    </a>
+                    <a href="pronoun.html" class="exercise">
+                        <strong>Independent Pronouns</strong>
+                    </a>
+                    <a href="demonstrative.html" class="exercise">
+                        <strong>Demonstratives</strong>
+                    </a>
+                    <a href="possessive_single.html" class="exercise">
+                        <strong>Possessive Singular Noun</strong>
+                    </a>
+                    <a href="possessive_plural.html" class="exercise">
+                        <strong>Possessive Plural Noun</strong>
+                    </a>
+                </div>
+            </section>
+
+            <section class="study-section">
+                <div class="section-heading">
+                    <span class="section-number">05</span>
+                    <h2>Verbs</h2>
+                </div>
+
+                <div class="exercise-grid">
+                    <a href="verb_parsing_select.html" class="exercise">
+                        <strong>Verb Parsing</strong>
+                    </a>
+                    <a href="qal_qatal.html" class="exercise">
+                        <strong>Qal Qatal</strong>
+                    </a>
+                    <a href="qal_yiqtol.html" class="exercise">
+                        <strong>Qal Yiqtol</strong>
+                    </a>
+                    <a href="qal_wayyiqtol.html" class="exercise">
+                        <strong>Qal Wayyiqtol</strong>
+                    </a>
+                    <a href="qal_weqatal.html" class="exercise">
+                        <strong>Qal Weqatal</strong>
+                    </a>
+                    <a href="qal_active_participle.html" class="exercise">
+                        <strong>Qal Active Participle</strong>
+                    </a>
+                </div>
+            </section>
 
         </div>
 
-        <p class="subheading">
-            Vocab
-        </p>
+        <footer>
+            <span>לִלְמֹד עִבְרִית</span>
+            <p>Biblical Hebrew Study</p>
+        </footer>
 
-        <div class="tests">
-            <!-- Gloss Test -->
+    </main>
 
-            <a class="test-card" href="bible_vocab_select.html">
-
-                <div class="test-title">
-                    Bible Vocabulary
-                </div>
-
-            </a>
-
-            <a class="test-card" href="story_vocab_select.html">
-
-                <div class="test-title">
-                    Story Vocabulary
-                </div>
-
-            </a>
-
-            <a class="test-card" href="gloss_pos_select.html">
-
-                <div class="test-title">
-                    Part of Speech Voacb
-                </div>
-
-            </a>
-
-            <a class="test-card" href="gloss_other_select.html">
-
-                <div class="test-title">
-                    Other Vocab
-                </div>
-
-            </a>
-
-            <a class="test-card" href="gloss_y1_s1_select.html">
-
-                <div class="test-title">
-                    Year 1a Vocab
-                </div>
-
-            </a>
-
-            <a class="test-card" href="gloss_y1_s2_select.html">
-
-                <div class="test-title">
-                    Year 1b Vocab
-                </div>
-
-            </a>
-        </div>
-
-        <p class="subheading">
-            Letter and Pronunciation
-        </p>
-
-        <div class="tests">
-
-            <a class="test-card" href="alphabet.html">
-
-                <div class="test-title">
-                    Alphabet
-                </div>
-
-            </a>
-
-            <!-- Alphabet Test -->
-
-            <a class="test-card" href="gutturals.html">
-
-                <div class="test-title">
-                    Gutturals
-                </div>
-
-            </a>
-
-            <!-- Independent Pronoun Test -->
-
-            <a class="test-card" href="pointing.html">
-
-                <div class="test-title">
-                    Vowel Pointing
-                </div>
-
-            </a>
-
-            <!-- Independent Pronoun -->
-
-            <a class="test-card" href="short_long.html">
-
-                <div class="test-title">
-                    Vowel Short or Long?
-                </div>
-
-            </a>
-
-            <!-- Independent Pronoun -->
-
-            <a class="test-card" href="syllables.html">
-
-                <div class="test-title">
-                    Syllable Counting
-                </div>
-
-            </a>
-
-            <!-- Independent Pronoun -->
-
-            <a class="test-card" href="tonic.html">
-
-                <div class="test-title">
-                    Tonic Syllable
-                </div>
-
-            </a>
-
-            <!-- Independent Pronoun -->
-
-            <a class="test-card" href="shewa.html">
-
-                <div class="test-title">
-                    Shewa
-                </div>
-
-            </a>
-
-            <!-- Independent Pronoun -->
-
-            <a class="test-card" href="dagesh.html">
-
-                <div class="test-title">
-                    Dagesh
-                </div>
-
-            </a>
-
-            <a class="test-card" href="definite_article.html">
-
-                <div class="test-title">
-                    Definite Article
-                </div>
-
-            </a>
-
-            <a class="test-card" href="waw_conjunction.html">
-
-                <div class="test-title">
-                    Waw Conjunction
-                </div>
-
-            </a>
-
-            <a class="test-card" href="prepositions.html">
-
-                <div class="test-title">
-                    Preposition
-                </div>
-
-            </a>
-
-        </div>
-
-        <p class="subheading">
-            Pronouns and Possessives
-        </p>
-
-        <div class="tests">
-
-            <a class="test-card" href="pronoun.html">
-
-                <div class="test-title">
-                    Independent Pronoun
-                </div>
-
-            </a>
-
-
-            <!-- Demonstrative -->
-
-            <a class="test-card" href="demonstrative.html">
-
-                <div class="test-title">
-                    Demonstrative
-                </div>
-
-            </a>
-
-            <a class="test-card" href="possessive_single.html">
-
-                <div class="test-title">
-                    Possessive Singular Noun
-                </div>
-
-            </a>
-
-            <a class="test-card" href="possessive_plural.html">
-
-                <div class="test-title">
-                    Possessive Plural Noun
-                </div>
-
-            </a>
-
-        </div>
-
-        <p class="subheading">
-            Verbs
-        </p>
-
-        <div class="tests">
-
-            <a class="test-card" href="qal_qatal.html">
-
-                <div class="test-title">
-                    Qal Qatal
-                </div>
-
-            </a>
-
-            <a class="test-card" href="qal_yiqtol.html">
-
-                <div class="test-title">
-                    Qal Yiqtol
-                </div>
-
-            </a>
-
-            <a class="test-card" href="qal_wayyiqtol.html">
-
-                <div class="test-title">
-                    Qal Wayyiqtol
-                </div>
-
-            </a>
-        </div>
-
-    </div>
+    <script type="module" src="./Scripts/index_auth.js"></script>
 
 </body>
-
 </html>

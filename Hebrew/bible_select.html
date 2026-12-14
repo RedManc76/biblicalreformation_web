@@ -1,49 +1,33 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
 
-<head>
-
-    <meta charset="utf-8">
-
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
     <title>Hebrew Stories</title>
 
-    <link rel="stylesheet" href="./Style/general.css">
-    <link rel="stylesheet" href="./Style/story_select.css">
+    <link rel="stylesheet" href="./Style/general.css" />
+    <link rel="stylesheet" href="./Style/story_select.css" />
 
     <script>
-        document.documentElement.style.visibility = "hidden";
+      document.documentElement.style.visibility = "hidden";
     </script>
 
     <script type="module" src="./Scripts/auth_guard.js"></script>
+  </head>
 
-</head>
-
-
-<body>
-
+  <body>
     <div class="wrap">
+      <h1>Bible Accounts</h1>
 
-        <h1>Bible Accounts</h1>
+      <p class="subtitle">Choose a Bible account to study.</p>
 
-        <p class="subtitle">
-            Choose a Bible account to study.
-        </p>
+      <div class="stories" id="stories"></div>
 
-
-        <div class="stories" id="stories">
-        </div>
-
-
-        <div class="back-button-container">
-
-            <a href="index.html" class="back-button">
-                Back to Tests
-            </a>
-
-        </div>
-
+      <div class="back-button-container">
+        <a href="index.html" class="back-button"> Back to Tests </a>
+      </div>
     </div>
 
     <script src="./Bible_data/bible_3.js"></script>
@@ -85,8 +69,6 @@
     <script src="./bible_data/bible_39.js"></script>
     <script src="./bible_data/bible_40.js"></script>
     <script src="./Bible_data/bible.js"></script>
-    <script src="./Scripts/bible.js"></script>
-
-</body>
-
+    <script type="module" src="./Scripts/bible.js"></script>
+  </body>
 </html>

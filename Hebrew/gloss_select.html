@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>Hebrew Gloss Test</title>
+
+    <link rel="stylesheet" href="./Style/general.css" />
+    <link rel="stylesheet" href="./Style/gloss.css" />
+
+    <script>
+      document.documentElement.style.visibility = "hidden";
+    </script>
+
+    <script type="module" src="./Scripts/auth_guard.js"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <h1>Hebrew Gloss Test</h1>
+
+      <p class="sub">Select the Hebrew words you want to practise.</p>
+
+      <div id="selectionPage">
+        <div class="start-area">
+          <button id="startTest">Start Test</button>
+
+          <button id="selectionMode">Learnt</button>
+
+          <button id="randomWords">Random</button>
+
+          <button id="maxWords">Max Words (5)</button>
+
+          <button id="resetProgress">Reset Progress</button>
+
+          <a href="index.html" class="back-button">Back to Tests</a>
+        </div>
+
+        <div class="selection-info">
+          <span id="selectedCount"></span>
+        </div>
+
+        <div class="word-grid" id="wordGrid"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./Scripts/gloss_select.js"></script>
+  </body>
+</html>
