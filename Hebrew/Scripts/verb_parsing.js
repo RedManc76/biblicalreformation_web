@@ -1,9 +1,11 @@
-const dropdownOptions = payload.dropdownOptions;
+const datasetMode = localStorage.getItem("verbParsingDataset") || "standard";
+
+let dropdownOptions = {};
+let questions = [];
+let allBibleQuestions = [];
+let userState = [];
+
 const savedQuestions = sessionStorage.getItem("selectedVerbQuestions");
-
-let questions = savedQuestions ? JSON.parse(savedQuestions) : [...payload.questions];
-
-sessionStorage.removeItem("selectedVerbQuestions");
 
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -15,7 +17,96 @@ function shuffleArray(array) {
 
 shuffleArray(questions);
 
-const datasetMode = localStorage.getItem("verbParsingDataset") || "standard";
+function getRandomOptions(correct, pool, count = 3) {
+  const alternatives = [...new Set(pool)].filter((value) => value && value !== correct);
+
+  shuffleArray(alternatives);
+
+  return shuffleArray([correct, ...alternatives.slice(0, count)]);
+}
+
+// Build a simple English translation from the gloss and parsing.
+function makeTranslation(gloss, stem, conjugation, person, gender, number) {
+  const verb = (gloss || "").trim().toLowerCase();
+
+  if (!verb) return "Translation unavailable";
+
+  const subjects = {
+    "1st Person": number === "Plural" ? "we" : "I",
+    "2nd Person": "you",
+    "3rd Person": number === "Plural" ? "they" : gender === "Feminine" ? "she" : "he",
+  };
+
+  const subject = subjects[person] || "they";
+
+  const irregularPast = {
+    be: "was",
+    go: "went",
+    say: "said",
+    see: "saw",
+    come: "came",
+    do: "did",
+    give: "gave",
+    take: "took",
+    know: "knew",
+    make: "made",
+    speak: "spoke",
+    eat: "ate",
+    hear: "heard",
+    write: "wrote",
+    find: "found",
+  };
+
+  const irregularParticiple = {
+    be: "been",
+    go: "gone",
+    see: "seen",
+    eat: "eaten",
+    write: "written",
+    speak: "spoken",
+    take: "taken",
+    give: "given",
+    know: "known",
+  };
+
+  const past = irregularPast[verb] || (verb.endsWith("e") ? verb + "d" : verb + "ed");
+
+  const participle = irregularParticiple[verb] || past;
+
+  const base = verb;
+
+  const ing = verb.endsWith("e") ? verb.slice(0, -1) + "ing" : verb + "ing";
+
+  switch (conjugation) {
+    case "Perfect":
+    case "Wayyiqtol":
+      return `${subject} ${past}`;
+
+    case "Imperfect":
+      return `${subject} will ${base}`;
+
+    case "Jussive":
+      return `Let ${subject} ${base}`;
+
+    case "Imperative":
+      return `You ${base}!`;
+
+    case "Infinitive Construct":
+      return `to ${base}`;
+
+    case "Infinitive Absolute":
+      return `surely ${base}`;
+
+    case "Active Participle":
+      return `${subject} ${person === "3rd Person" && number === "Singular" ? "is" : "are"} ${ing}`;
+
+    case "Passive Participle":
+      return `${subject} is ${participle}`;
+
+    default:
+      return `${subject} ${base}`;
+  }
+}
 
 function updateDatasetFields() {
   const isStandard = datasetMode === "standard";
@@ -39,13 +130,6 @@ const fixedFields =
 const allFields = datasetMode === "standard" ? [...fixedFields, "root"] : [...fixedFields, "root", "translation"];
 
 let currentIndex = 0;
-
-let userState = questions.map(() => ({
-  values: {},
-  results: {},
-  checked: false,
-  score: 0,
-}));
 
 function populateSelect(selectEl, optionsList, placeholderText) {
   selectEl.innerHTML = "";
@@ -82,7 +166,7 @@ function getEndingOptions(conjugation) {
 
     case "Imperfect (Yiqtol)":
     case "Wayyiqtol":
-      return ["1cs", "1cp", "2ms", "2fs", "2mp", "2fp", "3ms", "3fs", "3mp", "3fp"];
+      return ["1cs", "1cp", "2ms", "2fs", "2mp", "2fp", "3ms", "3fs", "3mp", "3fp", "3fs/2ms", "3fp/2fp"];
 
     case "Cohortative":
       return ["1cs", "1cp"];
@@ -104,6 +188,306 @@ function getEndingOptions(conjugation) {
     default:
       return [];
   }
+}
+
+const stemLabels = {
+  qal: "Qal",
+  nif: "Niphal",
+  piel: "Piel",
+  pual: "Pual",
+  hif: "Hiphil",
+  hof: "Hophal",
+  hit: "Hithpael",
+  peal: "Peal",
+  peil: "Peil",
+  pael: "Pael",
+  afel: "Aphel",
+  haf: "Hophal",
+  hsht: "Hishtaphel",
+  htpa: "Hithpael",
+  htpe: "Hithpael",
+  hotp: "Hophal",
+  nit: "Nithpael",
+  poal: "Poal",
+  poel: "Poel",
+  shaf: "Shaphel",
+  tif: "Tiphel",
+  pasq: "Passive",
+};
+
+const conjugationLabels = {
+  perf: "Perfect",
+  impf: "Imperfect",
+  wayq: "Wayyiqtol",
+  juss: "Jussive",
+  impv: "Imperative",
+  infc: "Infinitive Construct",
+  infa: "Infinitive Absolute",
+  ptca: "Active Participle",
+  ptcp: "Passive Participle",
+};
+
+const rootClassLabels = {
+  "1g": "I-guttural",
+  "2g": "II-guttural",
+  "3g": "III-guttural",
+  "3h": "III-ה",
+  "3a": "III-א",
+  "1a": "I-א",
+  "1n": "I-נ",
+  "1y": "I-יו",
+  h: "Hollow",
+  g: "Geminate",
+};
+
+function convertPerson(code) {
+  return (
+    {
+      p1: "1st Person",
+      p2: "2nd Person",
+      p3: "3rd Person",
+    }[code] || "N/A"
+  );
+}
+
+function convertNumber(code) {
+  return (
+    {
+      sg: "Singular",
+      pl: "Plural",
+    }[code] || "N/A"
+  );
+}
+
+function convertGender(code) {
+  return (
+    {
+      m: "Masculine",
+      f: "Feminine",
+    }[code] || "N/A"
+  );
+}
+
+function convertState(code) {
+  return (
+    {
+      a: "Absolute",
+      c: "Construct",
+      e: "Emphatic",
+    }[code] || "N/A"
+  );
+}
+
+function convertDefiniteness(code) {
+  return (
+    {
+      det: "Definite",
+      und: "Indefinite",
+    }[code] || "N/A"
+  );
+}
+
+function convertPrefixes(code) {
+  if (!code || code === "-") return "None";
+
+  const labels = {
+    "conj(ו)": "Conjunction (וְ)",
+    "prep(ל)": "Preposition (לְ)",
+    "prep(ב)": "Preposition (בְּ)",
+    "prep(כ)": "Preposition (כְּ)",
+    "prep(מן)": "Preposition (מִן)",
+    "art(ה)": "Article (הַ)",
+    "inrg(ה)": "Interrogative (הֲ)",
+    "conj(שׁ)": "Conjunction (שֶׁ)",
+  };
+
+  return code
+    .split("+")
+    .map((part) => labels[part] || part)
+    .join(" + ");
+}
+
+function convertSuffixes(code) {
+  if (!code || code === "-") return "None";
+
+  const match = code.match(/^(p[123])-(sg|pl)-(m|f|unknown)$/);
+
+  if (!match) return code;
+
+  const person = convertPerson(match[1]);
+  const number = convertNumber(match[2]);
+  const gender = convertGender(match[3]);
+
+  return `${person}, ${number}, ${gender}`;
+}
+
+function convertRootClasses(code) {
+  if (!code || code === "Strong") return ["Strong"];
+
+  const classes = code
+    .split("+")
+    .map((part) => rootClassLabels[part])
+    .filter(Boolean);
+
+  return classes.length ? [...new Set(classes)] : ["Strong"];
+}
+
+function convertPGN(code) {
+  if (!code || ["N/A", "NA", "-"].includes(code)) {
+    return null;
+  }
+
+  const match = code.match(/^([123])([mf])([sp])$/);
+
+  if (!match) return null;
+
+  return {
+    person: {
+      1: "1st",
+      2: "2nd",
+      3: "3rd",
+    }[match[1]],
+
+    gender: {
+      m: "Masculine",
+      f: "Feminine",
+    }[match[2]],
+
+    number: {
+      s: "Singular",
+      p: "Plural",
+    }[match[3]],
+  };
+}
+
+function combinePGN(primaryCode, secondaryCode) {
+  const primary = convertPGN(primaryCode);
+  const secondary = convertPGN(secondaryCode);
+
+  if (!primary) {
+    return {
+      person: "N/A",
+      gender: "N/A",
+      number: "N/A",
+      primaryPerson: "N/A",
+      primaryGender: "N/A",
+      primaryNumber: "N/A",
+    };
+  }
+
+  return {
+    person: secondary ? `${primary.person}/${secondary.person}` : primary.person,
+
+    gender: secondary && primary.gender !== secondary.gender ? "M/F" : primary.gender,
+
+    number: secondary && primary.number !== secondary.number ? "Sing/Plur" : primary.number,
+
+    // Retain the primary PGN for translation generation.
+    primaryPerson: `${primary.person} Person`,
+    primaryGender: primary.gender,
+    primaryNumber: primary.number,
+  };
+}
+
+function parseBibleRecord(record) {
+  const parts = (record.code || "").split("|");
+
+  if (parts.length !== 9) return null;
+
+  const [
+    stemCode,
+    conjugationCode,
+    primaryPGNCode,
+    secondaryPGNCode,
+    stateCode,
+    definitenessCode,
+    prefixesCode,
+    suffixesCode,
+    rootClassCode,
+  ] = parts;
+
+  const pgn = combinePGN(primaryPGNCode, secondaryPGNCode);
+
+  return {
+    hebrew: record.word,
+    translit: "",
+    context: `${record.ref || "Reference unavailable"}`,
+
+    gloss: record.gloss || "",
+    reference: record.ref || "",
+    originalCode: record.code,
+
+    root_classes: convertRootClasses(rootClassCode),
+
+    answers: {
+      pos: "Verb",
+      stem: stemLabels[stemCode] || stemCode,
+      conjugation: conjugationLabels[conjugationCode] || conjugationCode,
+
+      person: pgn.person,
+      gender: pgn.gender,
+      number: pgn.number,
+
+      primaryPerson: pgn.primaryPerson,
+      primaryGender: pgn.primaryGender,
+      primaryNumber: pgn.primaryNumber,
+
+      state: convertState(stateCode),
+      definiteness: convertDefiniteness(definitenessCode),
+      prefixes: convertPrefixes(prefixesCode),
+      suffixes: convertSuffixes(suffixesCode),
+
+      root: record.root || "",
+    },
+  };
+}
+
+function prepareBibleQuestion(q, bibleQuestions) {
+  // Root options from the complete Bible dataset.
+  const correctRoot = q.answers.root;
+
+  const rootPool = bibleQuestions.map((item) => item.answers.root);
+
+  q.root_options = getRandomOptions(correctRoot, rootPool, 3);
+
+  // Generate the correct translation.
+  const gloss = q.gloss || "";
+
+  const correctTranslation = makeTranslation(
+    gloss,
+    q.answers.stem,
+    q.answers.conjugation,
+    q.answers.primaryPerson,
+    q.answers.primaryGender,
+    q.answers.primaryNumber,
+  );
+
+  q.answers.translation = correctTranslation;
+
+  // Generate alternative translations using other conjugations.
+  const conjugations = [...new Set(bibleQuestions.map((item) => item.answers.conjugation))];
+
+  const otherConjugations = conjugations.filter((conjugation) => conjugation !== q.answers.conjugation);
+
+  shuffleArray(otherConjugations);
+
+  const wrongTranslations = otherConjugations
+    .slice(0, 3)
+    .map((conjugation) =>
+      makeTranslation(
+        gloss,
+        q.answers.stem,
+        conjugation,
+        q.answers.primaryPerson,
+        q.answers.primaryGender,
+        q.answers.primaryNumber,
+      ),
+    )
+    .filter((translation) => translation !== correctTranslation);
+
+  q.translation_options = shuffleArray([...new Set([correctTranslation, ...wrongTranslations])]);
+
+  return q;
 }
 
 function saveCurrentInputs() {
@@ -301,9 +685,6 @@ function updateSummaryTable() {
     `Words Checked: ${completedCount} of ${questions.length} | Overall Score: ${totalEarned} / ${maxPossible} (${pct}%)`;
 }
 
-initStaticDropdowns();
-renderQuestion();
-
 /* =====================================================
    TEST DISTRIBUTION
    ===================================================== */
@@ -340,4 +721,95 @@ function renderTestDistribution() {
   renderDistribution("stemDistribution", countBy("stem"));
 }
 
-renderTestDistribution();
+/* =====================================================
+   INITIALISE TEST
+   ===================================================== */
+
+async function initialiseQuiz() {
+  if (datasetMode === "bible") {
+    // Fetch the complete Bible JSON dataset.
+    const response = await fetch("./Data/verb_parsing_bible.json");
+
+    if (!response.ok) {
+      throw new Error(`Unable to load Bible dataset: ${response.status}`);
+    }
+
+    const records = await response.json();
+
+    // Convert every valid Bible record.
+    allBibleQuestions = records
+      .filter((record) => record.word && record.root && record.code)
+      .map(parseBibleRecord)
+      .filter(Boolean);
+
+    if (!allBibleQuestions.length) {
+      throw new Error("No valid Bible questions were loaded.");
+    }
+
+    // Use the selected questions if available.
+    if (savedQuestions) {
+      const saved = JSON.parse(savedQuestions);
+
+      questions = saved
+        .map((selected) => allBibleQuestions.find((q) => q.originalCode === selected.originalCode))
+        .filter(Boolean);
+    } else {
+      questions = [...allBibleQuestions];
+    }
+
+    // Generate root and translation options using the full dataset.
+    questions = questions.map((q) => prepareBibleQuestion(q, allBibleQuestions));
+
+    // Generate dropdown options from the complete dataset.
+    const fields = ["pos", "stem", "conjugation", "person", "gender", "number", "state", "definiteness", "prefixes", "suffixes"];
+
+    dropdownOptions = {};
+
+    fields.forEach((field) => {
+      dropdownOptions[field] = [...new Set(allBibleQuestions.map((q) => q.answers[field]))].filter(Boolean).sort();
+    });
+
+    // POS has only one possible answer in this dataset.
+    dropdownOptions.pos = ["Verb"];
+
+    console.log(`Loaded ${allBibleQuestions.length} Bible records`);
+  } else {
+    // Standard dataset remains unchanged.
+    dropdownOptions = payload.dropdownOptions;
+
+    questions = savedQuestions ? JSON.parse(savedQuestions) : [...payload.questions];
+  }
+
+  sessionStorage.removeItem("selectedVerbQuestions");
+
+  shuffleArray(questions);
+
+  // Initialise answer tracking after the questions have loaded.
+  userState = questions.map(() => ({
+    values: {},
+    results: {},
+    checked: false,
+    score: 0,
+  }));
+
+  if (!questions.length) {
+    throw new Error("No test questions were selected.");
+  }
+
+  currentIndex = 0;
+
+  // Populate dropdowns and render the first question.
+  initStaticDropdowns();
+
+  renderQuestion();
+
+  renderTestDistribution();
+
+  updateSummaryTable();
+
+  console.log(`Test initialised: ${questions.length} questions (${datasetMode})`);
+}
+
+initialiseQuiz().catch((error) => {
+  console.error("Unable to initialise verb parsing test:", error);
+});

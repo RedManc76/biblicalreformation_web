@@ -13,20 +13,11 @@ if (selectedMode !== "standard" && selectedMode !== "bible") {
   localStorage.setItem(datasetKey, selectedMode);
 }
 
-const dataFile =
-  selectedMode === "bible"
-    ? "./Data/verb_parsing_bible.js"
-    : "./Data/verb_parsing_standard.js";
+/* =====================================================
+   LOAD TEST SCRIPT
+   ===================================================== */
 
-/* Load the selected dataset first */
-
-const dataScript = document.createElement("script");
-
-dataScript.src = dataFile;
-
-dataScript.onload = () => {
-  console.log("Loaded test dataset:", selectedMode);
-
+function loadTestScript() {
   const testScript = document.createElement("script");
 
   testScript.src = "./Scripts/verb_parsing.js";
@@ -36,10 +27,41 @@ dataScript.onload = () => {
   };
 
   document.body.appendChild(testScript);
-};
+}
 
-dataScript.onerror = () => {
-  console.error("Unable to load dataset:", dataFile);
-};
+/* =====================================================
+   LOAD SELECTED DATASET
+   ===================================================== */
 
-document.body.appendChild(dataScript);
+if (selectedMode === "standard") {
+
+  // Standard dataset remains a JavaScript file.
+
+  const dataScript = document.createElement("script");
+
+  dataScript.src = "./Data/verb_parsing_standard.js";
+
+  dataScript.onload = () => {
+    console.log("Loaded standard test dataset");
+
+    loadTestScript();
+  };
+
+  dataScript.onerror = () => {
+    console.error(
+      "Unable to load standard dataset:",
+      dataScript.src
+    );
+  };
+
+  document.body.appendChild(dataScript);
+
+} else {
+
+  // Bible dataset is JSON.
+  // verb_parsing.js must fetch and parse it.
+
+  console.log("Bible test dataset selected");
+
+  loadTestScript();
+}

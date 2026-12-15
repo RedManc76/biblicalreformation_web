@@ -21,11 +21,27 @@ const standardButton = document.getElementById("standardMode");
 const bibleButton = document.getElementById("bibleMode");
 
 function updateDatasetSwitch() {
-  standardButton.classList.toggle("active", selectedMode === "standard");
-  bibleButton.classList.toggle("active", selectedMode === "bible");
+  if (!standardButton || !bibleButton) return;
 
-  standardButton.setAttribute("aria-pressed", selectedMode === "standard");
-  bibleButton.setAttribute("aria-pressed", selectedMode === "bible");
+  standardButton.classList.toggle(
+    "active",
+    selectedMode === "standard"
+  );
+
+  bibleButton.classList.toggle(
+    "active",
+    selectedMode === "bible"
+  );
+
+  standardButton.setAttribute(
+    "aria-pressed",
+    selectedMode === "standard"
+  );
+
+  bibleButton.setAttribute(
+    "aria-pressed",
+    selectedMode === "bible"
+  );
 }
 
 function changeDataset(mode) {
@@ -35,48 +51,69 @@ function changeDataset(mode) {
   window.location.reload();
 }
 
-standardButton.addEventListener("click", () => {
+standardButton?.addEventListener("click", () => {
   changeDataset("standard");
 });
 
-bibleButton.addEventListener("click", () => {
+bibleButton?.addEventListener("click", () => {
   changeDataset("bible");
 });
 
 updateDatasetSwitch();
 
 /* =====================================================
-   LOAD SELECTED DATASET
+   LOAD SELECTION SCRIPT
    ===================================================== */
 
-const dataScript = document.createElement("script");
-
-if (selectedMode === "bible") {
-  dataScript.src = "./Data/verb_parsing_bible.js";
-} else {
-  dataScript.src = "./Data/verb_parsing_standard.js";
-}
-
-dataScript.onload = () => {
-  console.log("Loaded dataset:", selectedMode);
-
-  // Load the selection page JavaScript only after
-  // the selected dataset has finished loading.
-
+function loadSelectionScript() {
   const selectionScript = document.createElement("script");
 
   selectionScript.src = "./Scripts/verb_parsing_select.js";
 
   selectionScript.onerror = () => {
-    console.error("Could not load verb_parsing_select.js");
+    console.error(
+      "Could not load verb_parsing_select.js"
+    );
   };
 
   document.body.appendChild(selectionScript);
-};
+}
 
-dataScript.onerror = () => {
-  console.error("Could not load dataset:", dataScript.src);
-};
+/* =====================================================
+   LOAD SELECTED DATASET
+   ===================================================== */
 
-document.body.appendChild(dataScript);
+if (selectedMode === "standard") {
 
+  // Standard dataset remains a JavaScript file.
+
+  const dataScript = document.createElement("script");
+
+  dataScript.src = "./Data/verb_parsing_standard.js";
+
+  dataScript.onload = () => {
+    console.log("Loaded standard dataset");
+
+    loadSelectionScript();
+  };
+
+  dataScript.onerror = () => {
+    console.error(
+      "Could not load standard dataset:",
+      dataScript.src
+    );
+  };
+
+  document.body.appendChild(dataScript);
+
+} else {
+
+  // Bible dataset is JSON.
+  // The selection script fetches and parses it.
+
+  console.log(
+    "Bible dataset selected — loading JSON through selection script"
+  );
+
+  loadSelectionScript();
+}

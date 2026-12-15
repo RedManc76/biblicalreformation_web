@@ -1,0 +1,665 @@
+/* =====================================================
+   SHARED THEME
+   Carries the look of index.html (Style/home.css)
+   across every test page. Load this LAST in <head>.
+   Only colours, type, surfaces and chrome are changed;
+   page layout and JS-driven class names are untouched.
+   ===================================================== */
+
+:root {
+  /* palette taken from home.css */
+  --green: #234638;
+  --green-dark: #1a3529;
+  --green-mid: #3d5145;
+  --green-tint: #e9eee8;
+  --green-tint-line: #bdcbbd;
+  --gold: #b49a60;
+  --gold-light: #dfc58a;
+  --gold-pale: #f1dfb5;
+  --cream: #f5f3ed;
+  --paper: #fffefa;
+  --tile: #f6f5ef;
+  --tile-line: #eeece4;
+  --line: #e1ded3;
+  --line-soft: #e9e5da;
+  --line-strong: #d9d5c9;
+  --text-ink: #303a34;
+  --text-muted: #747970;
+
+  --serif: Georgia, "Times New Roman", "SBL Hebrew", "Ezra SIL", serif;
+  --sans: Arial, Helvetica, sans-serif;
+
+  --good: #2f7d52;
+  --good-bg: #eaf3ec;
+  --bad: #b3392f;
+  --bad-bg: #fbeeec;
+
+  /* remap general.css variables */
+  --bg: var(--cream);
+  --card: var(--paper);
+  --ink: var(--text-ink);
+  --muted: var(--text-muted);
+  --accent: var(--green);
+  --correct: var(--good);
+  --wrong: var(--bad);
+}
+
+/* verb parsing uses its own variable set, with --accent meaning a pale tint */
+body.vp {
+  --bg: var(--cream);
+  --card: var(--paper);
+  --text: var(--text-ink);
+  --muted: var(--text-muted);
+  --border: var(--line-strong);
+  --primary: var(--green);
+  --primary-hover: var(--green-dark);
+  --accent: var(--tile);
+  --correct-bg: var(--good-bg);
+  --correct-border: var(--good);
+  --correct-text: #1f5236;
+  --wrong-bg: var(--bad-bg);
+  --wrong-border: var(--bad);
+  --wrong-text: #7d2820;
+  padding: 0;
+}
+
+/* ---------- base ---------- */
+
+body {
+  background: var(--cream);
+  color: var(--text-ink);
+  font-family: var(--serif);
+}
+
+a {
+  color: var(--green);
+}
+
+/* ---------- top bar (same as index) ---------- */
+
+.top-bar {
+  background: var(--green);
+  color: #fff;
+  min-height: 64px;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+}
+
+.top-bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.top-bar .brand-hebrew {
+  color: var(--gold-light);
+  font-size: 28px;
+  font-weight: bold;
+  font-family: var(--serif);
+}
+
+.top-bar .brand-name {
+  display: block;
+  font-size: 19px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.top-bar .brand-sub {
+  display: block;
+  margin-top: 2px;
+  color: #d4dfd8;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.top-bar .top-link {
+  border: 1px solid #d9c28e;
+  background: transparent;
+  color: var(--gold-pale);
+  padding: 7px 13px;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top-bar .top-link:hover {
+  background: #d9c28e;
+  color: var(--green);
+}
+
+/* ---------- page frame ---------- */
+
+.wrap {
+  max-width: 1120px;
+  padding: 18px 20px 40px;
+}
+
+h1 {
+  color: var(--green);
+  font-family: var(--serif);
+  font-weight: normal;
+  font-size: 30px;
+}
+
+h2, h3 {
+  color: var(--green);
+  font-family: var(--serif);
+  font-weight: normal;
+}
+
+.subtitle,
+.sub,
+.instruction,
+.note,
+.progress,
+.selection-info {
+  font-family: var(--sans);
+  color: var(--text-muted);
+}
+
+.subtitle,
+.sub {
+  font-size: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subheading {
+  color: var(--green);
+  font-weight: normal;
+}
+
+/* ---------- surfaces ---------- */
+
+.board,
+.card,
+.word-grid,
+#finished,
+.summary-panel,
+.selection-section,
+body.vp header,
+body.vp .question-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(40, 50, 40, 0.05);
+}
+
+.question-card {
+  border-color: var(--line);
+  border-width: 1px;
+  border-radius: 6px;
+}
+
+.rules-dialog-content {
+  background: var(--paper);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.line {
+  background: var(--line-soft);
+}
+
+/* ---------- stats chips ---------- */
+
+.stats {
+  font-family: var(--sans);
+  font-weight: normal;
+  font-size: 13px;
+  color: var(--green-mid);
+}
+
+.stats > span {
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-radius: 4px;
+  padding: 5px 12px;
+}
+
+.stats span span {
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--tile);
+  color: var(--green-mid);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+button:hover {
+  background: var(--green-tint);
+  border-color: var(--green-tint-line);
+  color: var(--green);
+}
+
+/* primary actions */
+#check,
+#startTest,
+#next,
+#newTest,
+#markCorrect,
+button.btn-primary,
+.selection-footer button {
+  background: var(--green);
+  border-color: var(--green);
+  color: #f6f1e3;
+}
+
+#check:hover,
+#startTest:hover,
+#next:hover,
+#newTest:hover,
+#markCorrect:hover,
+button.btn-primary:hover,
+.selection-footer button:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--gold-pale);
+}
+
+/* secondary actions in the gloss/vocab tests */
+#reset {
+  background: var(--tile);
+  color: var(--green-mid);
+}
+
+#hint {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+#hint:hover {
+  background: #9d8550;
+  border-color: #9d8550;
+  color: #fff;
+}
+
+#backToSelection {
+  background: transparent;
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+#backToSelection:hover {
+  background: var(--bad);
+  color: #fff;
+}
+
+button.btn-secondary,
+button.btn-outline,
+.selection-actions button {
+  background: var(--tile);
+  border: 1px solid var(--line-strong) !important;
+  color: var(--green-mid);
+}
+
+button.btn-secondary:hover,
+button.btn-outline:hover,
+.selection-actions button:hover {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+/* back link */
+.back-button {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 11px 16px;
+}
+
+.back-button::before {
+  content: "\2190\00a0";
+}
+
+.back-button:hover {
+  background: var(--green);
+  color: var(--gold-pale);
+}
+
+/* multiple choice tiles */
+.multi-choose-buttons-holder button {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text-ink);
+  font-family: var(--serif);
+}
+
+.multi-choose-buttons-holder button:hover {
+  background: var(--green-tint);
+  border-color: var(--green-tint-line);
+}
+
+.multi-choose-buttons-holder button.correct {
+  border: 2px solid var(--good);
+  background: var(--good-bg);
+}
+
+.multi-choose-buttons-holder button.wrong {
+  border: 2px solid var(--bad);
+  background: var(--bad-bg);
+}
+
+/* ---------- inputs ---------- */
+
+input,
+select {
+  font-family: var(--sans);
+  border-color: var(--line-strong);
+  color: var(--text-ink);
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(35, 70, 56, 0.12);
+}
+
+input.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+input.wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+input.hint {
+  border-color: var(--gold);
+  background: #faf3e0;
+}
+
+/* ---------- drag and drop ---------- */
+
+.slot {
+  border: 1px dashed #cfc9b6;
+  border-radius: 6px;
+  background: #faf8f1;
+}
+
+.slot.dragover {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.slot.correct {
+  border-style: solid;
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+.slot.wrong {
+  border-style: solid;
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.flashcard-flipped {
+  border-color: var(--gold);
+  background: #f8f1de;
+}
+
+.label {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--green);
+}
+
+.english {
+  font-family: var(--sans);
+  color: var(--text-muted);
+}
+
+.flashcard-front {
+  color: #a8a99f;
+  font-family: var(--sans);
+}
+
+.pronoun {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(40, 50, 40, 0.08);
+}
+
+.pronoun:hover {
+  border-color: var(--gold);
+}
+
+.person-heading,
+.pointing-heading {
+  color: var(--green);
+  font-weight: normal;
+  font-family: var(--serif);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+#message {
+  font-family: var(--sans);
+}
+
+/* ---------- audio / small round buttons ---------- */
+
+.story-title-speaker {
+  background: var(--gold);
+}
+
+.story-title-speaker:hover,
+.story-speaker:hover {
+  background: var(--green);
+}
+
+.story-speaker {
+  background: var(--green-tint);
+}
+
+/* ---------- selection pages ---------- */
+
+.word-choice {
+  border: 1px solid var(--line-strong);
+}
+
+.dataset-switch {
+  background: var(--tile);
+  border: 1px solid var(--line);
+}
+
+.dataset-switch button {
+  color: var(--green-mid);
+  border: 0;
+  background: transparent;
+}
+
+.dataset-switch button.active {
+  background: var(--green);
+  color: var(--gold-pale);
+  box-shadow: none;
+}
+
+.dataset-switch button:hover {
+  color: var(--green);
+  background: var(--green-tint);
+}
+
+.dataset-switch button.active:hover {
+  background: var(--green);
+  color: var(--gold-pale);
+}
+
+.selection-options label,
+.root-class-options label {
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  font-family: var(--sans);
+}
+
+.selection-options label:hover,
+.root-class-options label:hover {
+  background: var(--green-tint);
+  border-color: var(--green-tint-line);
+}
+
+.selection-options input,
+.root-class-options input {
+  accent-color: var(--green);
+}
+
+.selection-section h2 {
+  color: var(--green);
+  font-family: var(--serif);
+  font-weight: normal;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.test-distribution {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  font-family: var(--sans);
+}
+
+/* ---------- verb parsing ---------- */
+
+body.vp {
+  font-family: var(--serif);
+}
+
+body.vp .container,
+body.vp .selection-container {
+  padding: 20px 16px 40px;
+}
+
+body.vp h1 {
+  color: var(--green);
+  font-family: var(--serif);
+  font-weight: normal;
+  text-align: left;
+  font-size: 1.6rem;
+}
+
+body.vp .subtitle {
+  border: 0;
+  padding-bottom: 0;
+}
+
+body.vp .hebrew-word {
+  color: var(--green);
+}
+
+body.vp .word-showcase {
+  background: var(--tile);
+  border-color: var(--tile-line);
+}
+
+body.vp .translit {
+  color: var(--text-muted);
+}
+
+body.vp .score-badge {
+  background: var(--tile);
+  color: var(--green);
+  border-color: var(--line-strong);
+  font-family: var(--sans);
+}
+
+body.vp label,
+body.vp select,
+body.vp .progress-info,
+body.vp table {
+  font-family: var(--sans);
+}
+
+body.vp select:focus {
+  box-shadow: 0 0 0 3px rgba(35, 70, 56, 0.12);
+}
+
+body.vp .pill {
+  font-family: var(--sans);
+  background: var(--paper);
+  border-radius: 4px;
+}
+
+body.vp .pill.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--gold-pale);
+}
+
+body.vp .pill.checked-pass {
+  background: var(--good-bg);
+  border-color: var(--good);
+  color: #1f5236;
+}
+
+body.vp table.summary-table th {
+  background: var(--tile);
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 520px) {
+  .top-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 4%;
+  }
+
+  .wrap {
+    padding: 14px 12px 32px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
+
+/* pointing page overflowed on phones; tighten it */
+@media (max-width: 650px) {
+  .pointing-row-4,
+  .pointing-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slot {
+    grid-template-columns: 62px minmax(0, 1fr);
+    padding: 4px 8px;
+  }
+
+  .english {
+    min-width: 0;
+  }
+
+  .drop-area {
+    font-size: 13px;
+    padding-right: 34px;
+  }
+}
