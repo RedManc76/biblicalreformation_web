@@ -337,7 +337,7 @@ function convertPGN(code) {
     return null;
   }
 
-  const match = code.match(/^([123])([mf])([sp])$/);
+  const match = code.match(/^([123])([mfc])([sp])$/);
 
   if (!match) return null;
 
@@ -351,6 +351,7 @@ function convertPGN(code) {
     gender: {
       m: "Masculine",
       f: "Feminine",
+      c: "Common",
     }[match[2]],
 
     number: {
@@ -359,6 +360,7 @@ function convertPGN(code) {
     }[match[3]],
   };
 }
+
 
 function combinePGN(primaryCode, secondaryCode) {
   const primary = convertPGN(primaryCode);
