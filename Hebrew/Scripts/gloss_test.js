@@ -985,6 +985,16 @@ document.getElementById("clear").onclick = () => {
 document.getElementById("next").onclick = () => {
   stopAnswerAnimations();
 
+  if (!answerChecked) {
+    recordResult(false);
+
+    if (!roundIncorrectWords.some((word) => String(word.id) === String(currentWord.id))) {
+      roundIncorrectWords.push(currentWord);
+    }
+
+    answerChecked = true;
+  }
+
   /* -----------------------------------------------
        Move to the next word
        ----------------------------------------------- */
