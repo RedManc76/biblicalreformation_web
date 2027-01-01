@@ -129,6 +129,13 @@ const fixedFields =
 
 const allFields = datasetMode === "standard" ? [...fixedFields, "root"] : [...fixedFields, "root", "translation"];
 
+// Fields used for scoring.
+// POS is checked but does not contribute to the score.
+const scoringFields =
+  datasetMode === "standard"
+    ? ["stem", "conjugation", "ending"]
+    : ["stem", "conjugation", "person", "gender", "number", "state", "definiteness", "prefixes", "suffixes", "root", "translation"];
+
 let currentIndex = 0;
 
 function populateSelect(selectEl, optionsList, placeholderText) {
@@ -558,18 +565,25 @@ function renderQuestion() {
 
 function checkCurrentAnswers() {
   saveCurrentInputs();
+
   const q = questions[currentIndex];
   const state = userState[currentIndex];
+
   let correctCount = 0;
 
   allFields.forEach((f) => {
     const ok = (state.values[f] || "") === q.answers[f];
+
     state.results[f] = ok;
-    if (ok) correctCount++;
+
+    if (scoringFields.includes(f) && ok) {
+      correctCount++;
+    }
   });
 
   state.checked = true;
   state.score = correctCount;
+
   renderQuestion();
   updateSummaryTable();
 }
@@ -584,7 +598,8 @@ function fillAndShowAnswers() {
   });
 
   state.checked = true;
-  state.score = allFields.length;
+  state.score = scoringFields.length;
+
   renderQuestion();
   updateSummaryTable();
 }
@@ -636,7 +651,7 @@ function renderPills() {
     if (idx === currentIndex) {
       btn.classList.add("active");
     } else if (userState[idx].checked) {
-      if (userState[idx].score === allFields.length) {
+      if (userState[idx].score === scoringFields.length) {
         btn.classList.add("checked-pass");
       } else {
         btn.classList.add("checked-partial");
@@ -649,9 +664,15 @@ function renderPills() {
 }
 
 function updateTotalScore() {
-  const totalEarned = userState.reduce((sum, s) => sum + s.score, 0);
-  const maxPossible = questions.length * allFields.length;
-  document.getElementById("totalScoreBadge").textContent = `Total Score: ${totalEarned} / ${maxPossible}`;
+  const totalEarned = userState.reduce(
+    (sum, state) => sum + state.score,
+    0
+  );
+
+  const maxPossible = questions.length * scoringFields.length;
+
+  document.getElementById("totalScoreBadge").textContent =
+    `Total Score: ${totalEarned} / ${maxPossible}`;
 }
 
 function toggleSummary() {
@@ -662,27 +683,49 @@ function toggleSummary() {
 
 function updateSummaryTable() {
   const tbody = document.getElementById("summaryTableBody");
+
   tbody.innerHTML = "";
+
   let totalEarned = 0;
   let completedCount = 0;
 
   questions.forEach((q, idx) => {
     const st = userState[idx];
+
     totalEarned += st.score;
+
     if (st.checked) completedCount++;
 
     const tr = document.createElement("tr");
+
     tr.innerHTML = `
       <td>${idx + 1}</td>
-      <td style="font-family: 'SBL Hebrew', 'Times New Roman', serif; font-size: 1.3rem;">${q.hebrew}</td>
-      <td>${st.checked ? `${st.score} / ${allFields.length}` : "Not checked"}</td>
-      <td>${st.checked ? (st.score === allFields.length ? "Complete (100%)" : "Needs Review") : "Pending"}</td>
+      <td style="font-family: 'SBL Hebrew', 'Times New Roman', serif; font-size: 1.3rem;">
+        ${q.hebrew}
+      </td>
+      <td>
+        ${st.checked
+          ? `${st.score} / ${scoringFields.length}`
+          : "Not checked"}
+      </td>
+      <td>
+        ${st.checked
+          ? (st.score === scoringFields.length
+              ? "Complete (100%)"
+              : "Needs Review")
+          : "Pending"}
+      </td>
     `;
+
     tbody.appendChild(tr);
   });
 
-  const maxPossible = questions.length * allFields.length;
-  const pct = Math.round((totalEarned / maxPossible) * 100);
+  const maxPossible = questions.length * scoringFields.length;
+
+  const pct = maxPossible
+    ? Math.round((totalEarned / maxPossible) * 100)
+    : 0;
+
   document.getElementById("summaryStats").textContent =
     `Words Checked: ${completedCount} of ${questions.length} | Overall Score: ${totalEarned} / ${maxPossible} (${pct}%)`;
 }
